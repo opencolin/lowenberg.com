@@ -21,6 +21,7 @@
   --accent-2: #e2c48b;
   --on-accent: #17120a;
   --shadow: rgba(0, 0, 0, 0.5);
+  --logo-filter: none;
 
   /* Type */
   --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -57,6 +58,7 @@
     --accent-2: #5e4820;
     --on-accent: #fbf7ee;
     --shadow: rgba(40, 32, 16, 0.18);
+    --logo-filter: brightness(0);
   }
 }
 
@@ -74,6 +76,7 @@
   --accent-2: #5e4820;
   --on-accent: #fbf7ee;
   --shadow: rgba(40, 32, 16, 0.18);
+  --logo-filter: brightness(0);
 }
 
 /* ---------- Base ---------- */
@@ -580,7 +583,12 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
-.marquee--cities { padding-block: 1.4rem; border-top: 1px solid var(--line); }
+.marquee--cities {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
 .marquee__track {
   display: flex;
   width: max-content;
@@ -622,6 +630,28 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   flex: none;
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Company logos: one-colour PNG silhouettes in the dark theme's ink,
+   turned black by --logo-filter in the light theme. */
+.marquee--logos { padding-block: 2.2rem; }
+.marquee--logos .marquee__track { animation-duration: 80s; }
+.marquee--logos .marquee__list li {
+  gap: clamp(2rem, 3.4vw, 3.4rem);
+  padding-right: clamp(2rem, 3.4vw, 3.4rem);
+}
+.marquee--logos img {
+  --h: clamp(1.3rem, 1.02rem + 0.9vw, 1.85rem);
+  height: var(--h);
+  width: auto;
+  max-width: none;
+  filter: var(--logo-filter);
+  opacity: 0.62;
+  transition: opacity 0.3s var(--ease);
+}
+.marquee--logos img.sm { height: calc(var(--h) * 0.72); }
+.marquee--logos img.lg { height: calc(var(--h) * 1.3); }
+.marquee--logos img.xl { height: calc(var(--h) * 1.6); }
+.marquee--logos li:hover img { opacity: 1; }
 
 /* ---------- Sections (book grid) ---------- */
 
@@ -711,6 +741,7 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
 .now p { color: var(--fg-2); font-size: 0.93rem; }
 /* With an odd number of roles the first (newest) one leads at full width,
    so the hairline grid never shows an empty cell. */
+.lede + .now { margin-top: 2.5rem; }
 .now > li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .now > li:first-child:nth-last-child(odd) p { max-width: 64ch; }
 .now a { border-bottom: 1px solid var(--line-2); transition: border-color 0.3s; }
@@ -939,6 +970,86 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   .fleet { grid-template-columns: 1fr; }
 }
 
+/* ---------- Talks reel ---------- */
+
+.reel {
+  list-style: none;
+  margin: 0 0 clamp(2.5rem, 5vw, 3.75rem);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+.reel a { display: grid; gap: 0.3rem; align-content: start; }
+.reel__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.reel__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.8;
+  transition: filter 0.5s var(--ease), opacity 0.5s var(--ease), transform 0.9s var(--ease);
+}
+.reel a:hover img,
+.reel a:focus-visible img { filter: none; opacity: 1; transform: scale(1.03); }
+.reel__frame::before,
+.reel__frame::after { content: ""; position: absolute; z-index: 1; pointer-events: none; }
+.reel__frame::before {
+  left: 0.7rem;
+  bottom: 0.7rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(15, 15, 14, 0.72);
+  border: 1px solid rgba(237, 232, 223, 0.35);
+}
+.reel__frame::after {
+  left: calc(0.7rem + 0.78rem);
+  bottom: calc(0.7rem + 0.62rem);
+  border-style: solid;
+  border-width: 0.38rem 0 0.38rem 0.6rem;
+  border-color: transparent transparent transparent #ede8df;
+}
+.reel__k {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.reel__t {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  transition: color 0.3s var(--ease);
+}
+.reel a:hover .reel__t { color: var(--accent); }
+@media (max-width: 760px) {
+  .reel { grid-template-columns: 1fr; gap: 0; }
+  .reel li { border-top: 1px solid var(--line); }
+  .reel li:last-child { border-bottom: 1px solid var(--line); }
+  .reel a {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 0.9rem 0;
+  }
+  .reel__frame { grid-row: 1 / span 2; margin-bottom: 0; align-self: center; }
+  .reel__frame::before { left: 0.4rem; bottom: 0.4rem; width: 1.5rem; height: 1.5rem; }
+  .reel__frame::after { left: calc(0.4rem + 0.58rem); bottom: calc(0.4rem + 0.45rem); border-width: 0.3rem 0 0.3rem 0.46rem; }
+  .reel__k { align-self: end; }
+  .reel__t { align-self: start; font-size: 1.1rem; }
+}
+
 /* ---------- Lists (talks, writing, recognition) ---------- */
 
 .lists {
@@ -955,6 +1066,7 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   color: var(--fg-3);
   margin: 0 0 0.75rem;
 }
+.lists h3:not(:first-child) { margin-top: 2.5rem; }
 .list { list-style: none; margin: 0; padding: 0; min-width: 0; }
 .list li {
   border-top: 1px solid var(--line);
@@ -1040,6 +1152,15 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   text-wrap: pretty;
 }
 .hackathons b { color: var(--fg); font-weight: 500; }
+.hackathons a {
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 0.2em;
+  transition: color 0.3s var(--ease), text-decoration-color 0.3s var(--ease);
+}
+.hackathons a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 /* ---------- Community ---------- */
 
@@ -1186,6 +1307,33 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
 }
 @media (max-width: 960px) { .contact__grid { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .contact__links { grid-template-columns: 1fr; } }
+
+/* ---------- 404 ---------- */
+
+.notfound {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(4rem, 10vw, 8rem);
+}
+.notfound h1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--step-4);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin: 0.8rem 0 0;
+  max-width: 13ch;
+}
+.notfound h1 em { font-style: italic; color: var(--accent); }
+.notfound__deck {
+  margin: 1.5rem 0 2rem;
+  color: var(--fg-2);
+  max-width: 44ch;
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
 
 /* ---------- Footer ---------- */
 
