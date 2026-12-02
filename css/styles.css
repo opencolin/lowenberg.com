@@ -911,7 +911,6 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   gap: 0.8rem;
   flex-wrap: wrap;
 }
-.project__meta .star::before { content: "\2605\00a0"; color: var(--accent); }
 .project p {
   color: var(--fg-2);
   font-size: 0.93rem;
@@ -1374,9 +1373,12 @@ html.js:not(.no-reveal) [data-reveal].in {
   html.js .hero__fade { opacity: 1; animation: none; }
   html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .marquee__track { animation: none; width: auto; }
-  .marquee__list { flex-wrap: wrap; row-gap: 0.4rem; }
+  .marquee__list { flex-wrap: wrap; row-gap: 0.4rem; padding-inline: var(--gutter); }
   .marquee__list[aria-hidden="true"] { display: none; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .clock::before { animation: none; }
   .btn, .project__arrow, .btn .arrow { transition: none; }
+  .reel__frame img, .reel__t, .marquee--logos img { transition: none; }
+  .reel a:hover img, .reel a:focus-visible img { transform: none; }
+  .marquee--logos .marquee__list { row-gap: 1.4rem; }
 }
