@@ -2,9 +2,11 @@
 /* Smoke test for lowenberg.com.
    Usage: node scripts/check.js [baseUrl] [outDir]
    Serve the repo first, e.g.  python3 -m http.server 8123 --bind 127.0.0.1
-   Renders four viewport/theme combinations, saves screenshots to outDir, and
+   Renders five viewport/theme combinations, saves screenshots to outDir, and
    reports console errors, failed requests, horizontal overflow, invalid JSON-LD,
-   and any wrapped row in the hero "Now" list. Exits 1 if anything is wrong. */
+   a clipped hero name, a wrapped nav brand, any wrapped row in the hero "Now"
+   list, and a "Let's connect" block that is missing or has slipped down the
+   page. Exits 1 if anything is wrong. */
 
 const fs = require('fs');
 const path = require('path');
@@ -45,7 +47,17 @@ function loadPlaywright() {
       let ld = 'missing';
       const s = document.querySelector('script[type="application/ld+json"]');
       if (s) { try { JSON.parse(s.textContent); ld = 'valid'; } catch (e) { ld = 'INVALID ' + e.message; } }
+      const top = (sel) => { const el = document.querySelector(sel); return el ? el.getBoundingClientRect().top + window.scrollY : null; };
+      const nameClip = Array.from(document.querySelectorAll('.hero__line')).some((l) => l.firstElementChild && l.firstElementChild.getBoundingClientRect().right > l.getBoundingClientRect().right + 0.5);
+      const brand = document.querySelector('.nav__brand');
       return {
+        nameClip,
+        brandWraps: !!brand && brand.getBoundingClientRect().height > 40,
+        connectTop: top('#connect'),
+        connectLinks: document.querySelectorAll('#connect a[href]').length,
+        cardTop: top('.hero__card'),
+        ledgerTop: top('.ledger'),
+        oneColumn: window.matchMedia('(max-width: 960px)').matches,
         overflow: d.scrollWidth > d.clientWidth ? `${d.scrollWidth} > ${d.clientWidth}` : null,
         heroRowWrapped: spans.length === 2 && spans[0].getBoundingClientRect().height > 26,
         ld,
@@ -54,6 +66,15 @@ function loadPlaywright() {
     });
     if (m.overflow) issues.push(`${name}: horizontal overflow ${m.overflow}`);
     if (m.heroRowWrapped) issues.push(`${name}: first hero Now row wraps`);
+    if (m.nameClip) issues.push(`${name}: hero name is clipped`);
+    if (m.brandWraps) issues.push(`${name}: nav brand wraps`);
+    // "Let's connect" has to stay at the top: people open this page on a phone to connect in person.
+    if (m.connectTop === null || m.connectLinks < 4) issues.push(`${name}: connect block missing or short (${m.connectLinks} links)`);
+    else {
+      if (m.connectTop > m.ledgerTop) issues.push(`${name}: connect block is below the numbers strip`);
+      if (m.oneColumn && m.connectTop > m.cardTop) issues.push(`${name}: connect block is below the portrait on one column`);
+      if (m.oneColumn && m.connectTop > viewport.height) issues.push(`${name}: connect block starts below the first screen (${Math.round(m.connectTop)}px)`);
+    }
     if (m.ld !== 'valid') issues.push(`${name}: JSON-LD ${m.ld}`);
     console.log(`${name}: now card widths ${m.nowWidths.join(',')}`);
 
@@ -63,6 +84,7 @@ function loadPlaywright() {
 
   await run('desktop-dark', { width: 1440, height: 900 }, 'dark');
   await run('desktop-light', { width: 1440, height: 900 }, 'light');
+  await run('laptop-light', { width: 1024, height: 768 }, 'light');
   await run('tablet-dark', { width: 820, height: 1180 }, 'dark');
   await run('phone-light', { width: 390, height: 844 }, 'light');
   await browser.close();
