@@ -4,11 +4,14 @@
    Serve the repo first, e.g.  python3 -m http.server 8123 --bind 127.0.0.1
    Renders six viewport/theme combinations, saves screenshots to outDir, and
    reports console errors, failed requests, horizontal overflow, invalid JSON-LD,
-   a clipped hero name, a wrapped nav brand, any wrapped row in the hero "Now"
-   list, and a "Let's connect" block that is missing, has slipped down the
-   page, or does not fit in the first screen of a phone. Every page is loaded under the Content-Security-Policy from
-   vercel.json, so anything the policy would block in production shows up
-   here as a console error. Exits 1 if anything is wrong. */
+   a clipped hero name, a nav bar that wraps or is wider than the screen, any
+   wrapped row in the hero "Now" list, and a "Let's connect" block that is
+   missing, short of its six links, has slipped down the page, or does not fit
+   in the first screen of a phone. Every page is loaded under the
+   Content-Security-Policy from vercel.json, so anything the policy would
+   block in production shows up here as a console error, and the policy's
+   script hashes are compared with the inline scripts in both directions.
+   Exits 1 if anything is wrong. */
 
 const crypto = require('crypto');
 const fs = require('fs');
@@ -38,14 +41,20 @@ function productionCsp() {
 }
 
 // Every inline script needs its sha256 in the policy, or browsers refuse to run it.
+// A hash in the policy that matches no script is reported too, so old ones do not pile up.
 function missingScriptHashes(csp) {
   const missing = [];
+  const seen = new Set();
   for (const file of ['index.html', '404.html']) {
     const html = fs.readFileSync(path.join(repo, file), 'utf8');
     for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
       const hash = "'sha256-" + crypto.createHash('sha256').update(m[1], 'utf8').digest('base64') + "'";
+      seen.add(hash);
       if (!csp.includes(hash)) missing.push(`${file}: inline script hash ${hash} is not in vercel.json`);
     }
+  }
+  for (const h of csp.match(/'sha256-[^']+'/g) || []) {
+    if (!seen.has(h)) missing.push(`vercel.json: ${h} matches no inline script`);
   }
   return missing;
 }
@@ -86,8 +95,8 @@ function missingScriptHashes(csp) {
 
     const m = await page.evaluate(() => {
       const d = document.documentElement;
-      const li = document.querySelector('.hero__now li');
-      const spans = li ? li.querySelectorAll('span') : [];
+      const rows = Array.from(document.querySelectorAll('.hero__now li'));
+      const navInner = document.querySelector('.nav__inner');
       let ld = 'missing';
       const s = document.querySelector('script[type="application/ld+json"]');
       if (s) { try { JSON.parse(s.textContent); ld = 'valid'; } catch (e) { ld = 'INVALID ' + e.message; } }
@@ -97,6 +106,8 @@ function missingScriptHashes(csp) {
       return {
         nameClip,
         brandWraps: !!brand && brand.getBoundingClientRect().height > 40,
+        // The bar is position: fixed, so its overflow never shows in the page's own scroll width.
+        navOverflow: !!navInner && navInner.scrollWidth > navInner.clientWidth,
         connectTop: top('#connect'),
         connectBottom: (() => { const el = document.querySelector('#connect'); return el ? el.getBoundingClientRect().bottom + window.scrollY : null; })(),
         deckTop: top('.hero__deck'),
@@ -105,19 +116,21 @@ function missingScriptHashes(csp) {
         ledgerTop: top('.ledger'),
         oneColumn: window.matchMedia('(max-width: 960px)').matches,
         overflow: d.scrollWidth > d.clientWidth ? `${d.scrollWidth} > ${d.clientWidth}` : null,
-        heroRowWrapped: spans.length === 2 && spans[0].getBoundingClientRect().height > 26,
+        heroRowWrapped: rows.some((li) => { const s = li.querySelectorAll('span'); return s.length === 2 && s[0].getBoundingClientRect().height > 26; }),
         ld,
         nowWidths: Array.from(document.querySelectorAll('.now > li')).map((el) => Math.round(el.getBoundingClientRect().width)),
       };
     });
     if (m.overflow) issues.push(`${name}: horizontal overflow ${m.overflow}`);
-    if (m.heroRowWrapped) issues.push(`${name}: first hero Now row wraps`);
+    if (m.heroRowWrapped) issues.push(`${name}: a hero Now row wraps`);
     if (m.nameClip) issues.push(`${name}: hero name is clipped`);
     if (m.brandWraps) issues.push(`${name}: nav brand wraps`);
+    if (m.navOverflow) issues.push(`${name}: nav bar is wider than the screen`);
     // "Let's connect" has to stay at the top: people open this page on a phone to connect in person.
-    if (m.connectTop === null || m.connectLinks < 4) issues.push(`${name}: connect block missing or short (${m.connectLinks} links)`);
+    if (m.connectTop === null || m.connectLinks < 6) issues.push(`${name}: connect block missing or short (${m.connectLinks} links)`);
     else {
-      if (m.connectTop > m.ledgerTop) issues.push(`${name}: connect block is below the numbers strip`);
+      if (m.ledgerTop === null) issues.push(`${name}: numbers strip missing`);
+      else if (m.connectTop > m.ledgerTop) issues.push(`${name}: connect block is below the numbers strip`);
       if (m.oneColumn && m.connectTop > m.cardTop) issues.push(`${name}: connect block is below the portrait on one column`);
       if (m.oneColumn && m.connectTop > m.deckTop) issues.push(`${name}: connect block is below the introduction on one column`);
       if (m.oneColumn && m.connectBottom > viewport.height) issues.push(`${name}: connect block does not fit in the first screen (ends at ${Math.round(m.connectBottom)}px of ${viewport.height})`);

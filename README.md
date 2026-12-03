@@ -44,6 +44,7 @@ The repository is linked to a Vercel project. Pushing to `main` deploys to produ
 ## Editing content
 
 - **Roles, numbers, timeline, projects, talks, events** live directly in `index.html`, each in a clearly labeled section.
+- **A one-word project name** longer than about 14 letters needs a `<wbr>` where it may break (`Sandbox<wbr>Everything`), or it breaks mid-syllable in the narrow three-column cards.
 - **Contact links** appear twice: in "Let's connect" in the hero (`#connect`), which sits directly under the name on a phone so all six links are on the first screen, and in the closing section. Change both together.
 - **The booking link** appears four times (nav, mobile menu, hero, closing section).
 - **Project filters** use the `data-tags` attribute on each `.project` item; the chips in `.filters` match on those tags. Keep the card count a multiple of 6.

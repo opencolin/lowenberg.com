@@ -82,9 +82,14 @@
     sync();
     btn.addEventListener('click', function () {
       var paused = !motionPaused();
+      var y = btn.getBoundingClientRect().top;
       if (paused) root.setAttribute('data-motion', 'paused'); else root.removeAttribute('data-motion');
       try { localStorage.setItem('motion', paused ? 'paused' : 'on'); } catch (e) { /* storage unavailable */ }
       sync();
+      // Pausing turns the marquees into wrapped lists, which makes the page
+      // taller above this button. Keep the button where it was on screen.
+      var dy = btn.getBoundingClientRect().top - y;
+      if (dy) { try { window.scrollBy({ top: dy, behavior: 'instant' }); } catch (e) { window.scrollBy(0, dy); } }
       doc.dispatchEvent(new CustomEvent('motionchange'));
     });
   })();
@@ -122,7 +127,9 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   if ('IntersectionObserver' in window && navLinks.length) {
-    var sections = navLinks.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
+    // Every section is watched, not only the linked ones, so the highlight
+    // clears over the hero, Now and Voices instead of sticking to the last link.
+    var sections = $$('main > section[id]');
     var active = null;
     var sectionIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -161,8 +168,9 @@
 
   if (menuBtn && mobileNav) {
     menuBtn.addEventListener('click', function () { setMenu(mobileNav.hidden); });
-    // A menu link closes the menu and lets focus follow the anchor.
-    $$('a', mobileNav).forEach(function (a) { a.addEventListener('click', function () { closeMenu(false); }); });
+    // A menu link closes the menu and lets focus follow the anchor. So do the
+    // brand and the skip link, which stay reachable while the menu is open.
+    $$('#mobile-nav a, .nav__brand, .skip').forEach(function (a) { a.addEventListener('click', function () { closeMenu(false); }); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(true); });
     var wide = window.matchMedia('(min-width: 961px)');
     if (wide.addEventListener) wide.addEventListener('change', function (e) { if (e.matches) closeMenu(true); });
@@ -177,13 +185,15 @@
       items.forEach(function (el) { el.classList.add('in'); });
       return;
     }
+    // Threshold 0: a block many screens tall (the project grid on a small
+    // phone) never has 5% of itself on screen, and would wait for the timer.
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('in');
         io.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
     items.forEach(function (el) { io.observe(el); });
     // Safety net: anything still hidden after a while shows itself.
     setTimeout(function () { items.forEach(function (el) { el.classList.add('in'); }); }, 6000);

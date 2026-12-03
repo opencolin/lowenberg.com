@@ -162,6 +162,11 @@ main:focus { outline: none; }
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+/* Cells in the hairline grids sit edge to edge, so a ring drawn outside one
+   is painted over by its neighbours. These draw it inside. */
+.connect__links a:focus-visible,
+.contact__links a:focus-visible,
+.project__link:focus-visible { outline-offset: -2px; }
 
 ::selection {
   background: var(--accent);
@@ -252,6 +257,9 @@ main:focus { outline: none; }
   backdrop-filter: blur(16px) saturate(1.2);
   border-bottom-color: var(--line);
 }
+/* The scrolled state is set by main.js. Without JavaScript the bar is opaque
+   from the start, so page text does not scroll through it. */
+html:not(.js) .nav { background: var(--bg); border-bottom-color: var(--line); }
 
 .nav__inner {
   display: flex;
@@ -414,6 +422,24 @@ main:focus { outline: none; }
   .nav__brand { font-size: 1.2rem; gap: 0.5rem; }
   .nav__right { gap: 0.6rem; }
 }
+/* Short screens: the open menu fits without scrolling on a phone browser. */
+@media (max-height: 830px) {
+  .mobile-nav { padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 1rem); }
+  .mobile-nav a { padding: 0.7rem 0; line-height: 1.15; }
+}
+@media (max-height: 600px) {
+  .mobile-nav { padding-bottom: 1rem; }
+  .mobile-nav a { padding: 0.5rem 0; font-size: 1.9rem; }
+  .mobile-nav .mobile-nav__meta { margin-top: 1rem; }
+}
+/* Without JavaScript the clock, theme button and menu button do nothing, so
+   they go, and "Book a call" stays in the bar at every width. */
+html:not(.js) .clock,
+html:not(.js) .theme-toggle,
+html:not(.js) .nav__menu { display: none; }
+@media (max-width: 960px) {
+  html:not(.js) .nav .btn--book { display: inline-flex; }
+}
 
 /* ---------- Hero ---------- */
 
@@ -426,6 +452,12 @@ main:focus { outline: none; }
   align-items: end;
   padding-top: calc(var(--nav-h) + 11vh);
   padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+/* Two columns on a short screen: the space above the name shrinks with the
+   height, so "Let's connect" ends inside the first screen from about 768 px
+   tall. It reaches the full 11vh at 900 px and is unchanged above that. */
+@media (min-width: 961px) {
+  .hero { padding-top: calc(var(--nav-h) + clamp(1.25rem, (100vh - 728px) * 0.576, 11vh)); }
 }
 
 .hero__canvas {
@@ -688,6 +720,11 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
+/* Six columns between 1001 and 1439 px are narrower than "85,000+" at the
+   size above. This scales the figure to the cell and meets 3.2rem at 1440. */
+@media (min-width: 1001px) and (max-width: 1439px) {
+  .ledger .stat__num { font-size: calc(4.38vw - 0.74rem); }
+}
 .stat__label {
   margin-top: 0.6rem;
   font-family: var(--font-mono);
@@ -903,6 +940,7 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   gap: 0.35rem;
   align-content: start;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .entry__when b { color: var(--fg); font-weight: 500; }
 .entry h3 {
@@ -947,7 +985,7 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem 2rem;
 }
-.clients div { display: grid; gap: 0.2rem; }
+.clients div { display: grid; gap: 0.2rem; align-content: start; }
 .clients dt {
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -981,13 +1019,14 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
 .chip:hover { color: var(--fg); border-color: var(--fg); }
-@media (forced-colors: active) {
-  .chip.is-active { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
-}
 .chip.is-active {
   background: var(--fg);
   color: var(--bg);
   border-color: var(--fg);
+}
+/* Must come after the rule above: same specificity, so the later one wins. */
+@media (forced-colors: active) {
+  .chip.is-active { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
 }
 
 .projects__grid {
@@ -1027,6 +1066,10 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   line-height: 1.1;
   margin: 0;
   letter-spacing: -0.01em;
+  /* A long one-word name wraps instead of pushing the arrow out of the card.
+     Give such a name a <wbr> so it breaks between its words. */
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .project__arrow {
   flex: none;
@@ -1083,7 +1126,8 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   line-height: 1.1;
   margin: 0 0 0.5rem;
 }
-.fleet p { color: var(--fg-2); max-width: 58ch; font-size: 0.95rem; }
+.fleet p:not(.eyebrow) { color: var(--fg-2); max-width: 58ch; font-size: 0.95rem; }
+.fleet .eyebrow { margin-bottom: 0.5rem; }
 
 .projects__more {
   margin-top: 1.5rem;
@@ -1220,6 +1264,7 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   font-size: 1.22rem;
   line-height: 1.2;
   letter-spacing: -0.005em;
+  text-wrap: balance;
   transition: color 0.3s var(--ease);
 }
 .list a.t:hover { color: var(--accent); }
@@ -1273,7 +1318,10 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   text-align: left;
   font-size: 1.15rem;
   color: var(--fg);
+  text-wrap: balance;
 }
+.ledger-table a { transition: color 0.3s var(--ease); }
+.ledger-table a:hover { color: var(--accent); }
 .ledger-table .num {
   text-align: right;
   padding-right: 0;
@@ -1282,6 +1330,7 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   color: var(--fg);
   white-space: nowrap;
 }
+.ledger-table thead .num { color: var(--fg-3); }
 .ledger-table .when { white-space: nowrap; font-family: var(--font-mono); font-size: 0.8rem; }
 .ledger-table thead th:nth-child(1) { width: 40%; }
 .ledger-table thead th:nth-child(2) { width: 24%; }
@@ -1507,6 +1556,9 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   letter-spacing: 0.05em;
   color: var(--fg-3);
 }
+@media (max-width: 560px) {
+  .footer__inner { flex-direction: column; align-items: flex-start; }
+}
 .footer a:hover { color: var(--fg); }
 .footer__motion {
   padding: 0;
@@ -1522,7 +1574,13 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
 }
 .footer__motion:hover { color: var(--fg); }
 
-:root[data-motion="paused"] .marquee__track,
+/* Paused marquees become the same static wrapped lists that reduced motion
+   gets. Frozen in place they would show a few items and hide the rest. */
+:root[data-motion="paused"] .marquee__track { animation: none; width: auto; }
+:root[data-motion="paused"] .marquee__list { flex-wrap: wrap; row-gap: 0.4rem; padding-inline: var(--gutter); }
+:root[data-motion="paused"] .marquee__list[aria-hidden="true"] { display: none; }
+:root[data-motion="paused"] .marquee { -webkit-mask-image: none; mask-image: none; }
+:root[data-motion="paused"] .marquee--logos .marquee__list { row-gap: 1.4rem; }
 :root[data-motion="paused"] .clock::before { animation-play-state: paused; }
 
 /* ---------- Reveal ---------- */
@@ -1531,11 +1589,16 @@ html.js:not(.no-reveal) [data-reveal] {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  /* If main.js never runs, nothing adds .in. This shows the block anyway
+     after eight seconds; main.js reveals everything by six, which cancels it. */
+  animation: reveal-safety 0.6s var(--ease) 8s forwards;
 }
 html.js:not(.no-reveal) [data-reveal].in {
   opacity: 1;
   transform: none;
+  animation: none;
 }
+@keyframes reveal-safety { to { opacity: 1; transform: none; } }
 
 /* ---------- Reduced motion ---------- */
 
@@ -1543,7 +1606,7 @@ html.js:not(.no-reveal) [data-reveal].in {
   html { scroll-behavior: auto; }
   html.js .hero__line > span { transform: none; animation: none; }
   html.js .hero__fade { opacity: 1; animation: none; }
-  html.js:not(.no-reveal) [data-reveal] { opacity: 1; transform: none; transition: none; }
+  html.js:not(.no-reveal) [data-reveal] { opacity: 1; transform: none; transition: none; animation: none; }
   .marquee__track { animation: none; width: auto; }
   .marquee__list { flex-wrap: wrap; row-gap: 0.4rem; padding-inline: var(--gutter); }
   .marquee__list[aria-hidden="true"] { display: none; }
@@ -1553,4 +1616,6 @@ html.js:not(.no-reveal) [data-reveal].in {
   .reel__frame img, .reel__t, .marquee--logos img { transition: none; }
   .reel a:hover img, .reel a:focus-visible img { transform: none; }
   .marquee--logos .marquee__list { row-gap: 1.4rem; }
+  /* Nothing moves, so there is nothing for the switch to pause. */
+  .footer__motion { display: none; }
 }
