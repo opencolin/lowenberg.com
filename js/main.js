@@ -69,7 +69,10 @@
 
   /* ---------- Motion ----------
      One switch pauses everything that moves on its own: both marquees,
-     the hero network and the clock pulse. The choice is remembered. */
+     the hero network and the clock pulse. The choice is remembered, and the
+     inline script in index.html applies it before the first paint, because
+     pausing changes the page's height. The line below covers any page that
+     loads this file without that script. */
 
   function motionPaused() { return root.getAttribute('data-motion') === 'paused'; }
 
@@ -155,6 +158,7 @@
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.textContent = open ? 'Close' : 'Menu';
     doc.body.style.overflow = open ? 'hidden' : '';
+    if (nav) nav.classList.toggle('is-open', open);
     // While the menu covers the page, nothing behind it can take focus.
     behindMenu.forEach(function (el) { el.inert = open; });
   }
@@ -185,8 +189,9 @@
       items.forEach(function (el) { el.classList.add('in'); });
       return;
     }
-    // Threshold 0: a block many screens tall (the project grid on a small
-    // phone) never has 5% of itself on screen, and would wait for the timer.
+    // Threshold 0: at 5%, the project grid on a phone (some 7,000 px tall)
+    // stayed blank until about 400 px of it was on screen, and in a window
+    // under about 400 px tall it never got there and waited for the timer.
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;

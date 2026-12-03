@@ -5,9 +5,10 @@
    Renders six viewport/theme combinations, saves screenshots to outDir, and
    reports console errors, failed requests, horizontal overflow, invalid JSON-LD,
    a clipped hero name, a nav bar that wraps or is wider than the screen, any
-   wrapped row in the hero "Now" list, and a "Let's connect" block that is
-   missing, short of its six links, has slipped down the page, or does not fit
-   in the first screen of a phone. Every page is loaded under the
+   wrapped row in the hero "Now" list, an open menu that is taller than the
+   screen, and a "Let's connect" block that is missing, short of its six
+   links, has slipped down the page, or does not fit in the first screen of a
+   phone. Every page is loaded under the
    Content-Security-Policy from vercel.json, so anything the policy would
    block in production shows up here as a console error, and the policy's
    script hashes are compared with the inline scripts in both directions.
@@ -139,6 +140,18 @@ function missingScriptHashes(csp) {
     console.log(`${name}: now card widths ${m.nowWidths.join(',')}`);
 
     await page.screenshot({ path: path.join(out, `${name}.png`), fullPage: true });
+
+    // A menu that scrolls hides its last lines, so it has to fit the screen.
+    if (m.oneColumn) {
+      const button = page.locator('#menu-toggle');
+      // The button is hidden when the inline script did not run, for instance under a stale hash.
+      if (await button.isVisible()) {
+        await button.click();
+        const menu = await page.evaluate(() => { const el = document.querySelector('#mobile-nav'); return { need: el.scrollHeight, have: el.clientHeight }; });
+        if (menu.need > menu.have) issues.push(`${name}: the open menu is taller than the screen (${menu.need}px of ${menu.have})`);
+        await page.keyboard.press('Escape');
+      } else issues.push(`${name}: the menu button is not visible`);
+    }
     await ctx.close();
   }
 

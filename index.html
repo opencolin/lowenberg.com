@@ -38,6 +38,7 @@
       try {
         var t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t);
+        if (localStorage.getItem('motion') === 'paused') r.setAttribute('data-motion', 'paused');
       } catch (e) {}
     })();
   </script>
@@ -60,7 +61,7 @@
         "name": "Colin Lowenberg",
         "isPartOf": { "@id": "https://lowenberg.com/#website" },
         "mainEntity": { "@id": "https://lowenberg.com/#person" },
-        "dateModified": "2026-12-02"
+        "dateModified": "2026-12-03"
       },
       {
         "@type": "Person",
@@ -668,7 +669,7 @@
             </li>
             <li class="project" data-tags="agents nebius">
               <a class="project__link" href="https://github.com/opencolin/openengineer" target="_blank" rel="noopener">
-                <div class="project__top"><h3>openengineer</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__top"><h3>open<wbr>engineer</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
                 <div class="project__meta"><span>github.com/opencolin &middot; fork of oh-my-openagent</span></div>
                 <p>Twelve specialized coding agents for OpenCode, one per AI lab, with cross-session memory and cost tracking on Nebius Token Factory.</p>
                 <div class="project__tags"><span>Agents</span><span>Nebius</span></div>
