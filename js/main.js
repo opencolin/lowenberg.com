@@ -23,12 +23,27 @@
     return prefersLight.matches ? 'light' : 'dark';
   }
 
+  // Once a theme is chosen by hand, the browser chrome follows it too.
+  function syncThemeColor(theme) {
+    var value = theme === 'light' ? '#f2f0eb' : '#0f0f0e';
+    $$('meta[name="theme-color"]').forEach(function (m) {
+      m.setAttribute('content', value);
+      m.removeAttribute('media');
+    });
+  }
+
   function setTheme(theme) {
     root.setAttribute('data-theme', theme);
     try { localStorage.setItem('theme', theme); } catch (e) { /* storage unavailable */ }
+    syncThemeColor(theme);
     syncToggle();
     doc.dispatchEvent(new CustomEvent('themechange'));
   }
+
+  (function () {
+    var stored = root.getAttribute('data-theme');
+    if (stored === 'light' || stored === 'dark') syncThemeColor(stored);
+  })();
 
   var toggle = $('#theme-toggle');
 
@@ -51,6 +66,36 @@
       doc.dispatchEvent(new CustomEvent('themechange'));
     });
   }
+
+  /* ---------- Motion ----------
+     One switch pauses everything that moves on its own: both marquees,
+     the hero network and the clock pulse. The choice is remembered, and the
+     inline script in index.html applies it before the first paint, because
+     pausing changes the page's height. The line below covers any page that
+     loads this file without that script. */
+
+  function motionPaused() { return root.getAttribute('data-motion') === 'paused'; }
+
+  (function motion() {
+    var btn = $('#motion-toggle');
+    try { if (localStorage.getItem('motion') === 'paused') root.setAttribute('data-motion', 'paused'); } catch (e) { /* storage unavailable */ }
+    if (!btn) return;
+    function sync() { btn.textContent = motionPaused() ? 'Resume motion' : 'Pause motion'; }
+    btn.hidden = false;
+    sync();
+    btn.addEventListener('click', function () {
+      var paused = !motionPaused();
+      var y = btn.getBoundingClientRect().top;
+      if (paused) root.setAttribute('data-motion', 'paused'); else root.removeAttribute('data-motion');
+      try { localStorage.setItem('motion', paused ? 'paused' : 'on'); } catch (e) { /* storage unavailable */ }
+      sync();
+      // Pausing turns the marquees into wrapped lists, which makes the page
+      // taller above this button. Keep the button where it was on screen.
+      var dy = btn.getBoundingClientRect().top - y;
+      if (dy) { try { window.scrollBy({ top: dy, behavior: 'instant' }); } catch (e) { window.scrollBy(0, dy); } }
+      doc.dispatchEvent(new CustomEvent('motionchange'));
+    });
+  })();
 
   /* ---------- San Francisco clock ---------- */
 
@@ -85,7 +130,9 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   if ('IntersectionObserver' in window && navLinks.length) {
-    var sections = navLinks.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
+    // Every section is watched, not only the linked ones, so the highlight
+    // clears over the hero, Now and Voices instead of sticking to the last link.
+    var sections = $$('main > section[id]');
     var active = null;
     var sectionIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -104,24 +151,33 @@
   var menuBtn = $('#menu-toggle');
   var mobileNav = $('#mobile-nav');
 
-  function closeMenu() {
-    if (!mobileNav || !menuBtn) return;
-    mobileNav.hidden = true;
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.textContent = 'Menu';
-    doc.body.style.overflow = '';
+  var behindMenu = $$('main, .footer');
+
+  function setMenu(open) {
+    mobileNav.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+    doc.body.style.overflow = open ? 'hidden' : '';
+    if (nav) nav.classList.toggle('is-open', open);
+    // While the menu covers the page, nothing behind it can take focus.
+    behindMenu.forEach(function (el) { el.inert = open; });
+  }
+
+  function closeMenu(refocus) {
+    if (!mobileNav || !menuBtn || mobileNav.hidden) return;
+    var hadFocus = mobileNav.contains(doc.activeElement);
+    setMenu(false);
+    if (refocus === true && hadFocus) menuBtn.focus();
   }
 
   if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', function () {
-      var open = mobileNav.hidden;
-      mobileNav.hidden = !open;
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuBtn.textContent = open ? 'Close' : 'Menu';
-      doc.body.style.overflow = open ? 'hidden' : '';
-    });
-    $$('a', mobileNav).forEach(function (a) { a.addEventListener('click', closeMenu); });
-    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    menuBtn.addEventListener('click', function () { setMenu(mobileNav.hidden); });
+    // A menu link closes the menu and lets focus follow the anchor. So do the
+    // brand and the skip link, which stay reachable while the menu is open.
+    $$('#mobile-nav a, .nav__brand, .skip').forEach(function (a) { a.addEventListener('click', function () { closeMenu(false); }); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(true); });
+    var wide = window.matchMedia('(min-width: 961px)');
+    if (wide.addEventListener) wide.addEventListener('change', function (e) { if (e.matches) closeMenu(true); });
   }
 
   /* ---------- Scroll reveal ---------- */
@@ -133,13 +189,16 @@
       items.forEach(function (el) { el.classList.add('in'); });
       return;
     }
+    // Threshold 0: at 5%, the project grid on a phone (some 7,000 px tall)
+    // stayed blank until about 400 px of it was on screen, and in a window
+    // under about 400 px tall it never got there and waited for the timer.
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('in');
         io.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
     items.forEach(function (el) { io.observe(el); });
     // Safety net: anything still hidden after a while shows itself.
     setTimeout(function () { items.forEach(function (el) { el.classList.add('in'); }); }, 6000);
@@ -183,6 +242,7 @@
   (function filters() {
     var chips = $$('.chip[data-filter]');
     var items = $$('#projects-grid .project');
+    var status = $('#projects-status');
     if (!chips.length || !items.length) return;
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
@@ -192,10 +252,13 @@
           c.classList.toggle('is-active', on);
           c.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        var shown = 0;
         items.forEach(function (item) {
           var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
           item.hidden = !(key === 'all' || tags.indexOf(key) !== -1);
+          if (!item.hidden) shown++;
         });
+        if (status) status.textContent = 'Showing ' + shown + ' of ' + items.length + ' projects';
       });
     });
   })();
@@ -267,16 +330,20 @@
       packets = [];
     }
 
+    function still() { return reduceMotion.matches || motionPaused(); }
+
     function resize() {
       var rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Phones fire resize when the address bar slides; the same size needs no new field.
+      if (nodes.length && Math.round(rect.width) === Math.round(w) && Math.round(rect.height) === Math.round(h)) return;
+      dpr = Math.min(window.devicePixelRatio || 1, finePointer.matches ? 2 : 1.5);
       w = Math.max(1, rect.width);
       h = Math.max(1, rect.height);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       seed();
-      if (reduceMotion.matches) draw(0, 0);
+      if (still()) draw(0, 0);
     }
 
     function draw(t, dt) {
@@ -370,16 +437,23 @@
       }
     }
 
+    var skip = false;
+
     function loop(t) {
       if (!running) return;
+      raf = requestAnimationFrame(loop);
+      // Touch devices draw every second frame: half the work, same drift.
+      if (!finePointer.matches) {
+        skip = !skip;
+        if (skip) return;
+      }
       var dt = last ? Math.min(50, t - last) : 16.67;
       last = t;
       draw(t, dt);
-      raf = requestAnimationFrame(loop);
     }
 
     function start() {
-      if (running || reduceMotion.matches || !visible || doc.hidden) return;
+      if (running || still() || !visible || doc.hidden) return;
       running = true;
       last = 0;
       raf = requestAnimationFrame(loop);
@@ -402,7 +476,10 @@
 
     doc.addEventListener('themechange', function () {
       readColors();
-      if (reduceMotion.matches) draw(0, 0);
+      if (still()) draw(0, 0);
+    });
+    doc.addEventListener('motionchange', function () {
+      if (motionPaused()) stop(); else start();
     });
 
     if ('IntersectionObserver' in window) {

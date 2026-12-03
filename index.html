@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Colin Lowenberg</title>
+  <title>Colin Lowenberg &middot; Developer Relations for AI Agents</title>
   <meta name="description" content="Colin Lowenberg is a developer relations engineer in San Francisco. Twenty years of building networks: wireless, APIs, developer communities, and now AI agents.">
   <meta name="author" content="Colin Lowenberg">
   <link rel="canonical" href="https://lowenberg.com/">
@@ -14,16 +14,22 @@
   <meta property="og:image" content="https://lowenberg.com/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Colin Lowenberg. Developer relations, AI agents, San Francisco. Twenty years of building networks.">
+  <meta property="og:site_name" content="Colin Lowenberg">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@dablclaw">
-  <meta name="twitter:creator" content="@dablclaw">
+  <meta name="twitter:site" content="@opencolin">
+  <meta name="twitter:creator" content="@opencolin">
+  <meta name="twitter:image:alt" content="Colin Lowenberg. Developer relations, AI agents, San Francisco. Twenty years of building networks.">
   <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f2f0eb" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/colin.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/newsreader-roman.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/newsreader-italic.woff2">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     (function () {
@@ -32,39 +38,64 @@
       try {
         var t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t);
+        if (localStorage.getItem('motion') === 'paused') r.setAttribute('data-motion', 'paused');
       } catch (e) {}
     })();
   </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Colin Lowenberg",
-    "url": "https://lowenberg.com/",
-    "image": "https://lowenberg.com/assets/colin.jpg",
-    "jobTitle": "Developer Relations Engineer",
-    "address": { "@type": "PostalAddress", "addressLocality": "San Francisco", "addressRegion": "CA", "addressCountry": "US" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "The University of Texas at Austin" },
-    "worksFor": [
-      { "@type": "Organization", "name": "Tenki by Luxor AI", "url": "https://tenki.cloud/" },
-      { "@type": "Organization", "name": "AISA", "url": "https://aisa.one/" },
-      { "@type": "Organization", "name": "Nebius" },
-      { "@type": "Organization", "name": "Dabl Club", "url": "https://dablclub.com/" }
-    ],
-    "sameAs": [
-      "https://x.com/dablclaw",
-      "https://github.com/opencolin",
-      "https://www.linkedin.com/in/wifi",
-      "https://t.me/colinai",
-      "https://farcaster.xyz/colo",
-      "https://colin.chat"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://lowenberg.com/#website",
+        "url": "https://lowenberg.com/",
+        "name": "Colin Lowenberg",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "https://lowenberg.com/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://lowenberg.com/#webpage",
+        "url": "https://lowenberg.com/",
+        "name": "Colin Lowenberg",
+        "isPartOf": { "@id": "https://lowenberg.com/#website" },
+        "mainEntity": { "@id": "https://lowenberg.com/#person" },
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://lowenberg.com/#person",
+        "name": "Colin Lowenberg",
+        "url": "https://lowenberg.com/",
+        "image": "https://lowenberg.com/assets/colin.jpg",
+        "description": "Developer relations engineer in San Francisco. Twenty years of building networks: wireless, APIs, developer communities, and now AI agents.",
+        "jobTitle": "Head of Developer Relations",
+        "address": { "@type": "PostalAddress", "addressLocality": "San Francisco", "addressRegion": "CA", "addressCountry": "US" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "The University of Texas at Austin" },
+        "knowsAbout": ["Developer relations", "AI agents", "Developer communities", "Hackathons", "APIs", "Wireless networking"],
+        "worksFor": [
+          { "@type": "Organization", "name": "Luxor Agent Cloud", "url": "https://luxor.ai/" },
+          { "@type": "Organization", "name": "AISA", "url": "https://aisa.one/" },
+          { "@type": "Organization", "name": "Dabl Club", "url": "https://dablclub.com/" }
+        ],
+        "memberOf": { "@type": "Organization", "name": "Nebius Fellow Program", "url": "https://nebius.com/fellows" },
+        "sameAs": [
+          "https://x.com/opencolin",
+          "https://github.com/opencolin",
+          "https://www.linkedin.com/in/wifi",
+          "https://t.me/colinai",
+          "https://farcaster.xyz/colo",
+          "https://colin.chat"
+        ]
+      }
     ]
   }
   </script>
 </head>
 <body>
 
-  <a class="skip" href="#work">Skip to content</a>
+  <a class="skip" href="#top">Skip to content</a>
 
   <header class="nav" id="nav">
     <div class="wrap nav__inner">
@@ -93,7 +124,7 @@
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <a class="btn btn--primary btn--small btn--book" href="https://calendar.app.google/Av3pXzUJz33SFM8o8" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn--primary btn--small btn--book" href="https://calendar.app.google/c8RrHxDgi3D4GnGC7" target="_blank" rel="noopener">Book a call</a>
         <button class="nav__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
       </div>
     </div>
@@ -107,7 +138,7 @@
       <li><a href="#events">Events</a></li>
       <li><a href="#community">Community</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="https://calendar.app.google/Av3pXzUJz33SFM8o8" target="_blank" rel="noopener">Book a call</a></li>
+      <li><a href="https://calendar.app.google/c8RrHxDgi3D4GnGC7" target="_blank" rel="noopener">Book a call</a></li>
     </ul>
     <div class="mobile-nav__meta">
       <span>San Francisco, California</span>
@@ -115,23 +146,26 @@
     </div>
   </nav>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
 
     <!-- ============ Hero ============ -->
     <section class="hero" id="hero">
       <canvas class="hero__canvas" id="network" aria-hidden="true"></canvas>
       <div class="wrap hero__inner">
-        <div>
-          <p class="eyebrow hero__fade">Developer relations &middot; AI agents &middot; San Francisco</p>
+        <div class="hero__head">
+          <p class="eyebrow hero__fade">Developer relations &middot; AI&nbsp;agents &middot; San&nbsp;Francisco</p>
           <h1 class="hero__title">
             <span class="hero__line"><span>Colin</span></span>
             <span class="hero__line"><span>Lowen<em>berg</em></span></span>
           </h1>
+        </div>
+
+        <div class="hero__body">
           <p class="hero__deck hero__fade">
             <strong>Twenty years of building networks.</strong> First wireless, then APIs, then developer communities, and now AI agents. I help developer platforms earn the builders they deserve.
           </p>
           <div class="hero__cta hero__fade hero__fade--late">
-            <a class="btn btn--primary" data-magnetic href="https://calendar.app.google/Av3pXzUJz33SFM8o8" target="_blank" rel="noopener">
+            <a class="btn btn--primary" data-magnetic href="https://calendar.app.google/c8RrHxDgi3D4GnGC7" target="_blank" rel="noopener">
               Book a call
               <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </a>
@@ -139,15 +173,27 @@
           </div>
         </div>
 
+        <section class="connect hero__fade hero__fade--late" id="connect" aria-labelledby="connect-title">
+          <h2 class="connect__title" id="connect-title"><span>Let&rsquo;s <em>connect</em></span></h2>
+          <ul class="connect__links">
+            <li><a href="https://www.linkedin.com/in/wifi" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">in/wifi</span></a></li>
+            <li><a href="https://x.com/opencolin" target="_blank" rel="noopener"><span class="k">X</span><span class="v">@opencolin</span></a></li>
+            <li><a href="https://t.me/colinai" target="_blank" rel="noopener"><span class="k">Telegram</span><span class="v">@colinai</span></a></li>
+            <li><a href="https://github.com/opencolin" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">@opencolin</span></a></li>
+            <li><a href="https://farcaster.xyz/colo" target="_blank" rel="noopener"><span class="k">Farcaster</span><span class="v">@colo</span></a></li>
+            <li><a href="https://colin.chat" target="_blank" rel="noopener"><span class="k">Intros</span><span class="v">colin.chat</span></a></li>
+          </ul>
+        </section>
+
         <aside class="hero__card hero__fade hero__fade--late" aria-label="Current roles">
           <figure class="hero__portrait">
-            <img src="assets/colin.jpg" alt="Colin Lowenberg" width="640" height="640" fetchpriority="high">
+            <picture><source srcset="assets/colin.webp" type="image/webp"><img src="assets/colin.jpg" alt="Colin Lowenberg" width="640" height="640" fetchpriority="high" decoding="async"></picture>
             <figcaption>San Francisco, CA</figcaption>
           </figure>
           <div class="hero__now">
             <p class="eyebrow">Now</p>
             <ul>
-              <li><span>Developer Relations</span><span>Tenki by Luxor AI</span></li>
+              <li><span>Head of DevRel</span><span>Luxor Agent Cloud</span></li>
               <li><span>Developer Relations Engineer</span><span>AISA</span></li>
               <li><span>Fellow</span><span>Nebius</span></li>
               <li><span>Founder</span><span>Dabl Club</span></li>
@@ -156,7 +202,6 @@
           </div>
         </aside>
       </div>
-      <div class="hero__scroll" aria-hidden="true">Scroll</div>
     </section>
 
     <!-- ============ Ledger ============ -->
@@ -164,27 +209,27 @@
       <div class="wrap">
         <div class="ledger__grid">
           <div class="stat">
-            <div class="stat__num" data-count="84000" data-suffix="+">84,000+</div>
+            <div class="stat__num"><span class="sr-only">84,000+</span><span aria-hidden="true" data-count="84000" data-suffix="+">84,000+</span></div>
             <div class="stat__label">Builders in Dabl Club</div>
           </div>
           <div class="stat">
-            <div class="stat__num" data-count="85000" data-suffix="+">85,000+</div>
+            <div class="stat__num"><span class="sr-only">85,000+</span><span aria-hidden="true" data-count="85000" data-suffix="+">85,000+</span></div>
             <div class="stat__label">Newsletter subscribers</div>
           </div>
           <div class="stat">
-            <div class="stat__num" data-count="250" data-suffix="+">250+</div>
+            <div class="stat__num"><span class="sr-only">250+</span><span aria-hidden="true" data-count="250" data-suffix="+">250+</span></div>
             <div class="stat__label">Events produced</div>
           </div>
           <div class="stat">
-            <div class="stat__num" data-count="100" data-suffix="+">100+</div>
+            <div class="stat__num"><span class="sr-only">100+</span><span aria-hidden="true" data-count="100" data-suffix="+">100+</span></div>
             <div class="stat__label">Open-source repositories</div>
           </div>
           <div class="stat">
-            <div class="stat__num" data-count="20" data-suffix="+">20+</div>
+            <div class="stat__num"><span class="sr-only">20+</span><span aria-hidden="true" data-count="20" data-suffix="+">20+</span></div>
             <div class="stat__label">Countries with local clubs</div>
           </div>
           <div class="stat">
-            <div class="stat__num" data-count="2">2</div>
+            <div class="stat__num"><span class="sr-only">2</span><span aria-hidden="true" data-count="2">2</span></div>
             <div class="stat__label">US patents</div>
           </div>
         </div>
@@ -192,13 +237,43 @@
     </section>
 
     <!-- ============ Worked with ============ -->
-    <section class="marquee" aria-label="Companies Colin has worked with">
+    <section class="marquee marquee--logos" aria-label="Companies Colin has worked with">
       <div class="marquee__track">
         <ul class="marquee__list">
-          <li>Tenki by Luxor AI</li><li>AISA</li><li>Nebius</li><li>Cisco Meraki</li><li>ConsenSys</li><li>MetaMask</li><li>Accenture</li><li>Omi</li><li>Akash Network</li><li>Polygon</li><li>Ethereum</li><li>Sui</li><li>ElizaOS</li><li>OpenClaw</li><li>Product Hunt</li><li>Sandbox VR</li><li>Coinbase</li><li>Linea</li>
+          <li><img src="assets/logos/luxor.png" alt="Luxor Agent Cloud" width="346" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/aisa.png" alt="AISA" width="236" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="sm" src="assets/logos/nebius.png" alt="Nebius" width="529" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="lg" src="assets/logos/cisco.png" alt="Cisco Meraki" width="151" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="sm" src="assets/logos/metamask.png" alt="MetaMask by Consensys" width="585" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="lg" src="assets/logos/accenture.png" alt="Accenture" width="304" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/omi.png" alt="Omi" width="180" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/akash.png" alt="Akash Network" width="384" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/polygon.png" alt="Polygon" width="409" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="xl" src="assets/logos/ethereum.png" alt="Ethereum" width="49" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/sui.png" alt="Sui" width="153" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="sm" src="assets/logos/elizaos.png" alt="ElizaOS" width="483" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/openclaw.png" alt="OpenClaw" width="390" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="lg" src="assets/logos/producthunt.png" alt="Product Hunt" width="342" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/sandboxvr.png" alt="Sandbox VR" width="520" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/linea.png" alt="Linea" width="277" height="80" loading="lazy" decoding="async"></li>
         </ul>
         <ul class="marquee__list" aria-hidden="true">
-          <li>Tenki by Luxor AI</li><li>AISA</li><li>Nebius</li><li>Cisco Meraki</li><li>ConsenSys</li><li>MetaMask</li><li>Accenture</li><li>Omi</li><li>Akash Network</li><li>Polygon</li><li>Ethereum</li><li>Sui</li><li>ElizaOS</li><li>OpenClaw</li><li>Product Hunt</li><li>Sandbox VR</li><li>Coinbase</li><li>Linea</li>
+          <li><img src="assets/logos/luxor.png" alt="" width="346" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/aisa.png" alt="" width="236" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="sm" src="assets/logos/nebius.png" alt="" width="529" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="lg" src="assets/logos/cisco.png" alt="" width="151" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="sm" src="assets/logos/metamask.png" alt="" width="585" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="lg" src="assets/logos/accenture.png" alt="" width="304" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/omi.png" alt="" width="180" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/akash.png" alt="" width="384" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/polygon.png" alt="" width="409" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="xl" src="assets/logos/ethereum.png" alt="" width="49" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/sui.png" alt="" width="153" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="sm" src="assets/logos/elizaos.png" alt="" width="483" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/openclaw.png" alt="" width="390" height="80" loading="lazy" decoding="async"></li>
+          <li><img class="lg" src="assets/logos/producthunt.png" alt="" width="342" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/sandboxvr.png" alt="" width="520" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/linea.png" alt="" width="277" height="80" loading="lazy" decoding="async"></li>
         </ul>
       </div>
     </section>
@@ -212,12 +287,12 @@
           <p class="section__note">The transaction layer for agents, agent sandboxes, GPU cloud tooling, and the people who build with all of it.</p>
         </div>
         <div class="section__body">
-          <p class="lede" data-reveal>I spend my time where new infrastructure meets the developers who have to make it work: the resources agents pay for, sandboxes they run in, open-weight inference, and the builder communities that form around all of it.</p>
+          <p class="lede" data-reveal>I spend my time where new infrastructure meets the developers who have to make it work.</p>
           <ul class="now" data-reveal>
             <li>
-              <span class="k">Developer Relations</span>
-              <h3><a href="https://tenki.cloud" target="_blank" rel="noopener">Tenki by Luxor AI</a></h3>
-              <p>Disposable microVM sandboxes for AI agents. Cookbooks, SDK docs, n8n nodes, and integrations with Hermes, Orca, and Vercel Eve.</p>
+              <span class="k">Head of Developer Relations</span>
+              <h3><a href="https://luxor.ai" target="_blank" rel="noopener">Luxor Agent Cloud</a></h3>
+              <p>Disposable Linux VMs for AI agents, known as Tenki until November 2026. Cookbooks, SDK docs, n8n nodes, and integrations with Hermes Agent, Orca, and Vercel eve.</p>
             </li>
             <li>
               <span class="k">Developer Relations Engineer</span>
@@ -226,7 +301,7 @@
             </li>
             <li>
               <span class="k">Fellow</span>
-              <h3><a href="https://nebius.com" target="_blank" rel="noopener">Nebius</a></h3>
+              <h3><a href="https://nebius.com/fellows" target="_blank" rel="noopener">Nebius</a></h3>
               <p>Token Factory and AI Cloud tooling: OpenClaw provider plugins, Claude Code skills, Kubernetes toolkits, and workshops for builders.</p>
             </li>
             <li>
@@ -237,7 +312,7 @@
             <li>
               <span class="k">Ambassador Captain</span>
               <h3><a href="https://omi.me" target="_blank" rel="noopener">Omi</a></h3>
-              <p>Open-source AI wearable. Grew the developer community to 8,000+ developers and 1,000+ apps through hackathons and workshops.</p>
+              <p>Open-source AI wearable. Grew the community to 8,000+ developers and 1,000+ apps through hackathons and workshops.</p>
             </li>
           </ul>
         </div>
@@ -255,18 +330,34 @@
         <div class="section__body">
           <ol class="timeline">
             <li class="entry" data-reveal>
+              <div class="entry__when"><b>Jan &mdash; Aug 2026</b><span>San Francisco</span></div>
+              <div class="entry__who">
+                <h3><a href="https://nebius.com" target="_blank" rel="noopener">Nebius</a></h3>
+                <p class="entry__role">Developer Advocate</p>
+              </div>
+              <div class="entry__what">
+                <p>Hackathons and workshops that gave agent developers their first taste of open-weight models on Nebius Token Factory, with open-source on-ramps to match. I continue the work as a Fellow.</p>
+                <ul class="outcomes">
+                  <li>Hosted Bay Area hackathons including <b>BuilderShip</b>, where builders shipped code on a boat crossing San Francisco Bay</li>
+                  <li>Shipped <b>openclaw-nebius</b>, <b>kubeclaw</b>, and <b>nebius-skill</b></li>
+                  <li>Taught <b>Running OpenClaw on Nebius</b> and the agentic Slack bot webinar with Tavily</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="entry" data-reveal>
               <div class="entry__when"><b>2020 &mdash; Present</b><span>San Francisco</span></div>
               <div class="entry__who">
                 <h3><a href="https://dablclub.com" target="_blank" rel="noopener">Dabl Club</a></h3>
                 <p class="entry__role">Founder</p>
               </div>
               <div class="entry__what">
-                <p>Workshops and bootcamps on AI agents, payments, and MCP, delivered through a global team of developer relations engineers and a content engine that compounds.</p>
+                <p>Workshops and bootcamps on AI agents, payments, and MCP, delivered through a global team of developer relations engineers and a content engine.</p>
                 <ul class="outcomes">
                   <li><b>85,000+</b> newsletter subscribers at a 35% open rate</li>
                   <li><b>100+</b> city leads in a global ambassador program</li>
                   <li><b>5,000+</b> technical founders educated and advised</li>
-                  <li><b>43,000</b> followers on X built from zero</li>
+                  <li><b>41,000</b> followers on X</li>
                 </ul>
               </div>
             </li>
@@ -274,8 +365,8 @@
             <li class="entry" data-reveal>
               <div class="entry__when"><b>2023 &mdash; 2024</b><span>Remote</span></div>
               <div class="entry__who">
-                <h3><a href="https://docs.metamask.io/" target="_blank" rel="noopener">ConsenSys</a></h3>
-                <p class="entry__role">Developer Relations Lead, MetaMask</p>
+                <h3><a href="https://docs.metamask.com/" target="_blank" rel="noopener">Consensys</a></h3>
+                <p class="entry__role">Director of Developer Relations</p>
               </div>
               <div class="entry__what">
                 <p>Led a team of eight DevRel engineers producing open-source samples, video tutorials, community events, startup support, and developer triage.</p>
@@ -295,11 +386,11 @@
               <div class="entry__what">
                 <dl class="clients">
                   <div><dt><a href="https://omi.me/" target="_blank" rel="noopener">Omi</a></dt><dd>Grew an open-source community to 8,000+ developers and 1,000+ apps.</dd></div>
-                  <div><dt><a href="https://akash.network/docs/" target="_blank" rel="noopener">Akash Network</a></dt><dd>10x developer growth through monthly hackathons; ran a $3M grant program.</dd></div>
-                  <div><dt><a href="https://www.sentz.com/developers" target="_blank" rel="noopener">Sentz</a></dt><dd>Partnerships, docs, live streams, and a developer portal built on Next.js.</dd></div>
-                  <div><dt><a href="https://nodle.com/" target="_blank" rel="noopener">Nodle</a></dt><dd>Product requirements for an open-source contact tracing app and a Cisco partnership.</dd></div>
+                  <div><dt><a href="https://akash.network/docs/" target="_blank" rel="noopener">Akash Network</a></dt><dd>10&times; developer growth through monthly hackathons; ran a $3M grant program.</dd></div>
+                  <div><dt><a href="https://www.sentz.com/developers" target="_blank" rel="noopener">Sentz</a></dt><dd>Partnerships, docs, livestreams, and a developer portal built on Next.js.</dd></div>
+                  <div><dt><a href="https://nodle.com/" target="_blank" rel="noopener">Nodle</a></dt><dd>Product requirements for an open-source contact-tracing app, and a partnership with Cisco.</dd></div>
                   <div><dt><a href="https://joinmassive.com/" target="_blank" rel="noopener">Massive</a></dt><dd>Research and business development on AI demand for global proxy networks.</dd></div>
-                  <div><dt><a href="https://ai.cookbook.dev/" target="_blank" rel="noopener">Cookbook</a></dt><dd>Partnerships with ConsenSys, Polygon, and Coinbase.</dd></div>
+                  <div><dt>Cookbook.dev</dt><dd>Partnerships with Consensys, Polygon, and Coinbase.</dd></div>
                 </dl>
               </div>
             </li>
@@ -308,7 +399,7 @@
               <div class="entry__when"><b>2015 &mdash; 2018</b><span>San Francisco</span></div>
               <div class="entry__who">
                 <h3><a href="https://developer.cisco.com/meraki/" target="_blank" rel="noopener">Cisco Meraki</a></h3>
-                <p class="entry__role">Developer Platform</p>
+                <p class="entry__role">Global Solutions Architect &amp; Product Lead</p>
               </div>
               <div class="entry__what">
                 <p>Launched Meraki as a platform: the developer portal, the documentation, and the Meraki App Directory.</p>
@@ -335,15 +426,26 @@
               <div class="entry__when"><b>2008 &mdash; 2015</b><span>Various</span></div>
               <div class="entry__who">
                 <h3>Accenture</h3>
-                <p class="entry__role">Wireless and Location Systems Lead</p>
+                <p class="entry__role">Chief Wireless Architect</p>
               </div>
               <div class="entry__what">
                 <p>Led wireless LAN, Bluetooth, and real-time location systems for Fortune 500 clients.</p>
                 <ul class="outcomes">
-                  <li>Patented a life-safety system for refineries built on Cisco mesh Wi-Fi, RTLS-GPS, and gas sensors</li>
+                  <li>Patented a life-safety system for refineries, built on Cisco mesh Wi-Fi, RTLS-GPS, and gas sensors</li>
                   <li>Designed wireless infrastructure for Caesars properties and the American Museum of Natural History</li>
                   <li>Ken Ernst Award for Strategy &amp; Innovation, 2010</li>
                 </ul>
+              </div>
+            </li>
+
+            <li class="entry" data-reveal>
+              <div class="entry__when"><b>2004 &mdash; 2008</b><span>Austin</span></div>
+              <div class="entry__who">
+                <h3>The University of Texas at Austin</h3>
+                <p class="entry__role">BS, Electrical &amp; Computer Engineering</p>
+              </div>
+              <div class="entry__what">
+                <p>Later programs: Inception Studio (cohort 3, 2023), the Founders, Inc. Vision Pro residency (2024), and Y Combinator Startup School (2024).</p>
               </div>
             </li>
           </ol>
@@ -357,11 +459,12 @@
         <div class="section__head">
           <p class="eyebrow">Projects</p>
           <h2 class="section__title">Things I <em>shipped</em></h2>
-          <p class="section__note">Open source first. Agent tooling, GPU cloud integrations, and the occasional coffee mug with opinions.</p>
+          <p class="section__note">Open source first. Agent sandboxes, GPU cloud integrations, and the occasional coffee mug with opinions.</p>
         </div>
         <div class="section__body">
           <div class="filters" role="group" aria-label="Filter projects">
             <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="luxor" aria-pressed="false">Luxor</button>
             <button class="chip" type="button" data-filter="agents" aria-pressed="false">Agents</button>
             <button class="chip" type="button" data-filter="nebius" aria-pressed="false">Nebius &amp; OpenClaw</button>
             <button class="chip" type="button" data-filter="infra" aria-pressed="false">Infrastructure</button>
@@ -369,13 +472,94 @@
             <button class="chip" type="button" data-filter="community" aria-pressed="false">Community</button>
             <button class="chip" type="button" data-filter="fun" aria-pressed="false">Fun</button>
           </div>
+          <p class="sr-only" role="status" id="projects-status"></p>
 
           <ul class="projects__grid" id="projects-grid" data-reveal>
+            <li class="project" data-tags="luxor agents">
+              <a class="project__link" href="https://luxcode.org" target="_blank" rel="noopener">
+                <div class="project__top"><h3>luxcode</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>luxcode.org</span></div>
+                <p>Claude Code, Codex, or any of 26 coding agents in a Luxor sandbox, one command away. Close the laptop and the agent keeps working; pick it up from your phone.</p>
+                <div class="project__tags"><span>Luxor</span><span>Agents</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="luxor agents">
+              <a class="project__link" href="https://sandboxmaxxing.com" target="_blank" rel="noopener">
+                <div class="project__top"><h3>sandbox<wbr>maxxing</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>sandboxmaxxing.com</span></div>
+                <p>Race teams of AI coding agents in disposable cloud sandboxes. Watch them work live, steer mid-run, and keep the winner.</p>
+                <div class="project__tags"><span>Luxor</span><span>Agents</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="luxor infra">
+              <a class="project__link" href="https://github.com/LuxorLabs/cookbook" target="_blank" rel="noopener">
+                <div class="project__top"><h3>Tenki Cookbook</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/LuxorLabs</span></div>
+                <p>Runnable examples for building on Luxor sandboxes: SWE-bench, RL rollouts, OpenClaw, and MCP, each with a verify script that runs against the live API.</p>
+                <div class="project__tags"><span>Luxor</span><span>Sandboxes</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="luxor agents">
+              <a class="project__link" href="https://github.com/opencolin/tenki-studio" target="_blank" rel="noopener">
+                <div class="project__top"><h3>tenki-studio</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
+                <p>A front-end prototype of an agent-automation studio in the shape of a design tool. Describe an automation in plain language, edit the agent crew on a canvas, run it, and read the trace. Runs are simulated for now; each is designed to get its own disposable sandbox.</p>
+                <div class="project__tags"><span>Luxor</span><span>Agents</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="luxor agents">
+              <a class="project__link" href="https://github.com/opencolin/orca-tenki-plugin" target="_blank" rel="noopener">
+                <div class="project__top"><h3>orca-tenki-plugin</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
+                <p>A plugin for Orca, the agent development environment, that runs each workspace in its own cloud sandbox. Fan a prompt across five agents and each one gets a disposable Linux VM, billed by the second.</p>
+                <div class="project__tags"><span>Luxor</span><span>Agents</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="luxor agents">
+              <a class="project__link" href="https://github.com/opencolin/hermes-tenki" target="_blank" rel="noopener">
+                <div class="project__top"><h3>hermes-tenki</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
+                <p>Hermes Agent from Nous Research with a seventh terminal backend. Next to local, Docker, SSH, Singularity, Modal, and Daytona, the agent can work inside a disposable cloud VM.</p>
+                <div class="project__tags"><span>Luxor</span><span>Agents</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="luxor infra">
+              <a class="project__link" href="https://github.com/opencolin/tenki-eve-sandbox" target="_blank" rel="noopener">
+                <div class="project__top"><h3>tenki-eve-sandbox</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
+                <p>A drop-in sandbox backend for Vercel eve agents. One line swaps the default compute for disposable Firecracker microVMs that boot in about two seconds.</p>
+                <div class="project__tags"><span>Luxor</span><span>Infra</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="luxor infra">
+              <a class="project__link" href="https://github.com/opencolin/n8n-nodes-tenki" target="_blank" rel="noopener">
+                <div class="project__top"><h3>n8n-nodes-tenki</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
+                <p>Community nodes for n8n. A workflow can boot a microVM, run commands and code, move files, run git operations, and manage snapshots and volumes.</p>
+                <div class="project__tags"><span>Luxor</span><span>Infra</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="luxor agents">
+              <a class="project__link" href="https://github.com/opencolin/tenki-docs" target="_blank" rel="noopener">
+                <div class="project__top"><h3>tenki-docs</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
+                <p>A Markdown mirror of Luxor&rsquo;s product documentation, kept for AI agents and indexers such as Context7, with the installable agent skills alongside.</p>
+                <div class="project__tags"><span>Luxor</span><span>Agents</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="agents">
+              <a class="project__link" href="https://aisa.sh" target="_blank" rel="noopener">
+                <div class="project__top"><h3>AISA for Agents</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>aisa.sh</span></div>
+                <p>One skill file connects an agent to AISA: data APIs, search, and models, paid per call in USDC over x402. No API keys and no seed phrases.</p>
+                <div class="project__tags"><span>AISA</span><span>Payments</span></div>
+              </a>
+            </li>
             <li class="project" data-tags="security agents">
               <a class="project__link" href="https://moltypass.app" target="_blank" rel="noopener">
                 <div class="project__top"><h3>Moltypass</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
                 <div class="project__meta"><span>moltypass.app</span></div>
-                <p>Open-source encrypted vault for AI provider keys. Browser and terminal, Touch ID, and capture straight from the provider's console.</p>
+                <p>Open-source encrypted vault for AI provider keys. Browser and terminal, Touch ID, and capture straight from the provider&rsquo;s console.</p>
                 <div class="project__tags"><span>Security</span><span>Agents</span></div>
               </a>
             </li>
@@ -383,14 +567,14 @@
               <a class="project__link" href="https://superslide.fun" target="_blank" rel="noopener">
                 <div class="project__top"><h3>Superslide</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
                 <div class="project__meta"><span>superslide.fun</span></div>
-                <p>Drop a PPTX, PDF, or Keynote and get it back as an interactive web slideshow built with your brand's design system.</p>
+                <p>Drop a PPTX, PDF, or Keynote and get it back as an interactive web slideshow built with your brand&rsquo;s design system.</p>
                 <div class="project__tags"><span>Agents</span></div>
               </a>
             </li>
             <li class="project" data-tags="agents">
               <a class="project__link" href="https://github.com/opencolin/ice" target="_blank" rel="noopener">
                 <div class="project__top"><h3>ICE</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
-                <div class="project__meta"><span>github.com/opencolin/ice</span></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
                 <p>Open-source collaborative IDE where humans and AI agents code in one shared live workspace. Voice, chat, and its own git server.</p>
                 <div class="project__tags"><span>Agents</span></div>
               </a>
@@ -398,7 +582,7 @@
             <li class="project" data-tags="nebius">
               <a class="project__link" href="https://github.com/opencolin/openclaw-nebius" target="_blank" rel="noopener">
                 <div class="project__top"><h3>openclaw-nebius</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
-                <div class="project__meta"><span>github.com/opencolin</span><span class="star">12</span></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
                 <p>OpenClaw on Nebius: a Token Factory provider plugin for 44+ open models, a deployment UI, and a Claude Code skill.</p>
                 <div class="project__tags"><span>OpenClaw</span><span>Nebius</span></div>
               </a>
@@ -419,52 +603,76 @@
                 <div class="project__tags"><span>Nebius</span><span>Claude Code</span></div>
               </a>
             </li>
-            <li class="project" data-tags="security community">
-              <a class="project__link" href="https://modelcontextprotocol-security.io" target="_blank" rel="noopener">
-                <div class="project__top"><h3>MCP Security</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
-                <div class="project__meta"><span>Cloud Security Alliance</span><span class="star">19</span></div>
-                <p>Working group project: audit tooling, a vulnerability database, and guidance for building and operating MCP servers safely.</p>
-                <div class="project__tags"><span>Security</span><span>MCP</span></div>
-              </a>
-            </li>
-            <li class="project" data-tags="agents">
-              <a class="project__link" href="https://ixio.com" target="_blank" rel="noopener">
-                <div class="project__top"><h3>ixio</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
-                <div class="project__meta"><span>ixio.com</span></div>
-                <p>Coding-agent leaderboard that scores interface and compute together, from public benchmarks and sandboxed evaluations.</p>
-                <div class="project__tags"><span>Agents</span><span>Benchmarks</span></div>
+            <li class="project" data-tags="nebius agents">
+              <a class="project__link" href="https://kimirelay.com" target="_blank" rel="noopener">
+                <div class="project__top"><h3>kimi-relay</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>kimirelay.com</span></div>
+                <p>Kimi K3 in Claude Code, Codex, OpenCode, and Pi through Nebius Token Factory. One install, and no edits to your real tool config.</p>
+                <div class="project__tags"><span>Nebius</span><span>Proxy</span></div>
               </a>
             </li>
             <li class="project" data-tags="nebius agents">
               <a class="project__link" href="https://github.com/opencolin/claude-codex-nebius-proxy" target="_blank" rel="noopener">
                 <div class="project__top"><h3>claude-codex-nebius-proxy</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
                 <div class="project__meta"><span>github.com/opencolin</span></div>
-                <p>Bridge from Claude Code and Codex CLI to Nebius. Converts Messages and Responses calls to OpenAI-compatible ones with model routing.</p>
+                <p>Bridge from Claude Code and Codex CLI to Nebius. Converts Anthropic Messages and OpenAI Responses requests to OpenAI-compatible calls, with model routing.</p>
                 <div class="project__tags"><span>Nebius</span><span>Proxy</span></div>
               </a>
             </li>
-            <li class="project" data-tags="infra">
-              <a class="project__link" href="https://sidecar.network" target="_blank" rel="noopener">
-                <div class="project__top"><h3>Sidecar Network</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
-                <div class="project__meta"><span>sidecar.network</span></div>
-                <p>A WireGuard relay across five regions. Dedicated IPv6 for every container, no NAT, no bandwidth caps.</p>
-                <div class="project__tags"><span>Networking</span></div>
+            <li class="project" data-tags="nebius">
+              <a class="project__link" href="https://github.com/opencolin/nebius-ecosystem-cookbook" target="_blank" rel="noopener">
+                <div class="project__top"><h3>nebius-ecosystem-cookbook</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
+                <p>The Nebius stack and partner map as a static site, with the whole Token Factory Cookbook rendered beside it: 50 recipes across 17 categories.</p>
+                <div class="project__tags"><span>Nebius</span></div>
               </a>
             </li>
-            <li class="project" data-tags="infra">
-              <a class="project__link" href="https://bastion-bice.vercel.app" target="_blank" rel="noopener">
-                <div class="project__top"><h3>Bastion</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
-                <div class="project__meta"><span>Fleet control plane</span></div>
-                <p>One screen for live-event connectivity companies: Starlink, Peplink, and Ubiquiti gear, remote access, and white-label SLA reports.</p>
-                <div class="project__tags"><span>Networking</span><span>Events</span></div>
+            <li class="project" data-tags="security community">
+              <a class="project__link" href="https://modelcontextprotocol-security.io" target="_blank" rel="noopener">
+                <div class="project__top"><h3>MCP Security</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>Cloud Security Alliance</span></div>
+                <p>Working group project: audit tooling, a vulnerability database, and guidance for building and operating MCP servers safely.</p>
+                <div class="project__tags"><span>Security</span><span>MCP</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="agents infra">
+              <a class="project__link" href="https://ixio.com" target="_blank" rel="noopener">
+                <div class="project__top"><h3>ixio</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>ixio.com</span></div>
+                <p>A desktop in your browser for agent builders, with a real Linux machine behind it and the coding agents already installed.</p>
+                <div class="project__tags"><span>Agents</span><span>Sandboxes</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="agents">
+              <a class="project__link" href="https://github.com/opencolin/darwin" target="_blank" rel="noopener">
+                <div class="project__top"><h3>darwin</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
+                <p>A self-improving agent harness. A meta-agent patches the rulebook, and a patch is promoted only if the held-out pass rate rises with zero safety violations.</p>
+                <div class="project__tags"><span>Agents</span><span>Evals</span></div>
               </a>
             </li>
             <li class="project" data-tags="agents infra">
               <a class="project__link" href="https://sandboxeverything.com" target="_blank" rel="noopener">
-                <div class="project__top"><h3>SandboxEverything</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__top"><h3>Sandbox<wbr>Everything</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
                 <div class="project__meta"><span>sandboxeverything.com</span></div>
                 <p>A browser-based AI workspace for coding, automation, terminals, and local tooling.</p>
                 <div class="project__tags"><span>Agents</span><span>Sandboxes</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="agents infra">
+              <a class="project__link" href="https://github.com/opencolin/dockingstation" target="_blank" rel="noopener">
+                <div class="project__top"><h3>docking<wbr>station</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
+                <p>One container with 25 AI coding agents, a web dashboard, a browser terminal, and a JSON API.</p>
+                <div class="project__tags"><span>Agents</span><span>Docker</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="agents nebius">
+              <a class="project__link" href="https://github.com/opencolin/openengineer" target="_blank" rel="noopener">
+                <div class="project__top"><h3>open<wbr>engineer</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin &middot; fork of oh-my-openagent</span></div>
+                <p>Twelve specialized coding agents for OpenCode, one per AI lab, with cross-session memory and cost tracking on Nebius Token Factory.</p>
+                <div class="project__tags"><span>Agents</span><span>Nebius</span></div>
               </a>
             </li>
             <li class="project" data-tags="community">
@@ -472,6 +680,14 @@
                 <div class="project__top"><h3>ClawCamp</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
                 <div class="project__meta"><span>claw.camp</span></div>
                 <p>A global network of AI builder camps: workshops, demo days, and hackathons, with chapters, tutorials, and speakers.</p>
+                <div class="project__tags"><span>Community</span><span>Events</span></div>
+              </a>
+            </li>
+            <li class="project" data-tags="community">
+              <a class="project__link" href="https://github.com/opencolin/luma-clone" target="_blank" rel="noopener">
+                <div class="project__top"><h3>luma-clone</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>github.com/opencolin</span></div>
+                <p>Open-source, self-hostable event pages, RSVPs, calendars, and discovery. Next.js 16, Drizzle, and libSQL.</p>
                 <div class="project__tags"><span>Community</span><span>Events</span></div>
               </a>
             </li>
@@ -483,28 +699,12 @@
                 <div class="project__tags"><span>Agents</span><span>Audio</span></div>
               </a>
             </li>
-            <li class="project" data-tags="agents infra">
-              <a class="project__link" href="https://github.com/opencolin/dockingstation" target="_blank" rel="noopener">
-                <div class="project__top"><h3>dockingstation</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
-                <div class="project__meta"><span>github.com/opencolin</span></div>
-                <p>One container with 30 AI coding tools, a web dashboard, a browser terminal, and a JSON API.</p>
-                <div class="project__tags"><span>Agents</span><span>Docker</span></div>
-              </a>
-            </li>
-            <li class="project" data-tags="agents nebius">
-              <a class="project__link" href="https://github.com/opencolin/openengineer" target="_blank" rel="noopener">
-                <div class="project__top"><h3>openengineer</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
-                <div class="project__meta"><span>github.com/opencolin</span></div>
-                <p>Twelve specialized coding agents for OpenCode, one per AI lab, with cross-session memory and cost tracking on Nebius Token Factory.</p>
-                <div class="project__tags"><span>Agents</span><span>Nebius</span></div>
-              </a>
-            </li>
-            <li class="project" data-tags="community">
-              <a class="project__link" href="https://github.com/opencolin/luma-clone" target="_blank" rel="noopener">
-                <div class="project__top"><h3>luma-clone</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
-                <div class="project__meta"><span>github.com/opencolin</span></div>
-                <p>Open-source, self-hostable event pages, RSVPs, calendars, and discovery. Next.js 16, Drizzle, and libSQL.</p>
-                <div class="project__tags"><span>Community</span><span>Events</span></div>
+            <li class="project" data-tags="fun">
+              <a class="project__link" href="https://burningman.chat" target="_blank" rel="noopener">
+                <div class="project__top"><h3>GTA:BRC</h3><svg class="project__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></div>
+                <div class="project__meta"><span>burningman.chat</span></div>
+                <p>A top-down drive around Black Rock City: bikes, art cars, pager jobs, and the sound camps&rsquo; real sets.</p>
+                <div class="project__tags"><span>Fun</span><span>Games</span></div>
               </a>
             </li>
             <li class="project" data-tags="fun">
@@ -521,7 +721,7 @@
             <div>
               <p class="eyebrow">The Fleet</p>
               <h3>Fifty products, one studio</h3>
-              <p>A 50-startup portfolio on a single platform. Every app gets a branded page, a waitlist, analytics, and a one-command go-live. Six are live on their own domains; the rest are staged.</p>
+              <p>A 50-startup portfolio on a single platform. Every app gets a branded page, a waitlist, analytics, and a one-command go-live. Six are live on their own domains, 42 are staged, and two are reserved.</p>
             </div>
             <a class="btn btn--ghost" href="https://dotagent.domains/fleet/" target="_blank" rel="noopener">Browse the directory <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
@@ -542,30 +742,73 @@
           <h2 class="section__title">On stage and <em>on the page</em></h2>
           <p class="section__note">Workshops, webinars, podcasts, and guides that get developers to a working build.</p>
         </div>
-        <div class="section__body lists" data-reveal>
+        <div class="section__body">
+          <ul class="reel" aria-label="Featured recordings" data-reveal>
+            <li>
+              <a href="https://www.youtube.com/watch?v=GtN8JsQfSow" target="_blank" rel="noopener">
+                <span class="reel__frame"><img src="assets/talks/omi-ai-workshop.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+                <span class="reel__k">Workshop &middot; Omi &middot; 2025</span>
+                <span class="reel__t">Omi AI Workshop</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=NMLc3vfw9t4" target="_blank" rel="noopener">
+                <span class="reel__frame"><img src="assets/talks/dev-camp-ethsf.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+                <span class="reel__k">Bootcamp &middot; Dabl Club &middot; 2025</span>
+                <span class="reel__t">Dev Camp: Building Agents during EthSF, Day Four</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=W2pVpefAtA8" target="_blank" rel="noopener">
+                <span class="reel__frame"><img src="assets/talks/unstoppable-cloud.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+                <span class="reel__k">Livestream &middot; Akash Network &middot; 2021</span>
+                <span class="reel__t">Unstoppable Cloud with Skynet and Akash</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=G8K0H6OsBes&amp;t=523s" target="_blank" rel="noopener">
+                <span class="reel__frame"><img src="assets/talks/meraki-is-a-platform.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+                <span class="reel__k">Talk &middot; Cisco Meraki &middot; 2018</span>
+                <span class="reel__t">Meraki is a Platform</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=yqPnQw6GagU" target="_blank" rel="noopener">
+                <span class="reel__frame"><img src="assets/talks/envoy-interview.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+                <span class="reel__k">Interview &middot; Cisco DevNet &middot; 2017</span>
+                <span class="reel__t">Envoy on building with Meraki and DevNet</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=rKQG-0lkcRg" target="_blank" rel="noopener">
+                <span class="reel__frame"><img src="assets/talks/mr-beacon.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+                <span class="reel__k">Podcast &middot; Mr. Beacon &middot; 2016</span>
+                <span class="reel__t">Cisco Just Became the Largest Vendor of Bluetooth Beacon Gateways</span>
+              </a>
+            </li>
+          </ul>
+          <div class="lists" data-reveal>
           <div>
-            <h3>Workshops &amp; talks</h3>
+            <h3>More workshops &amp; talks</h3>
             <ul class="list">
               <li><a class="t" href="https://nebius.zoom.us/rec/play/E-fy79wopTpnlYXKgOoxgPAguytXEoNVBT98XhX3NbI3o0Kqlx2KPdLuZNoFdGQbSozfST9mZRaVhb2h.tgi4SrhD4TR7Js-6?accessLevel=meeting&amp;canPlayFromShare=true&amp;from=share_recording_detail&amp;continueMode=true&amp;oldStyle=true&amp;componentName=rec-play" target="_blank" rel="noopener">Running OpenClaw on Nebius</a><span class="v">Workshop &middot; Nebius</span><span class="y">2026</span></li>
-              <li><a class="t" href="https://nebius.com/events/webinar-build-an-expert-agentic-slack-bot" target="_blank" rel="noopener">Build an expert agentic Slack bot with OpenClaw, Token Factory, and Tavily</a><span class="v">Webinar &middot; Nebius</span><span class="y">Nebius</span></li>
-              <li><a class="t" href="https://www.youtube.com/watch?v=GtN8JsQfSow" target="_blank" rel="noopener">Omi AI Workshop</a><span class="v">Workshop &middot; Omi</span><span class="y">YouTube</span></li>
-              <li><a class="t" href="https://www.youtube.com/watch?v=SV3gGzs6Ru8" target="_blank" rel="noopener">Omi Workshop at AI in the Physical World</a><span class="v">Workshop &middot; Omi</span><span class="y">YouTube</span></li>
-              <li><a class="t" href="https://www.youtube.com/watch?v=NMLc3vfw9t4" target="_blank" rel="noopener">Dabl Club Dev Camp: Building Agents during EthSF</a><span class="v">Bootcamp &middot; Dabl Club</span><span class="y">YouTube</span></li>
-              <li><a class="t" href="https://www.youtube.com/watch?v=0uN-TPCwtCg" target="_blank" rel="noopener">Hackathon Workshop on Akash</a><span class="v">Workshop &middot; Akash Network</span><span class="y">YouTube</span></li>
-              <li><a class="t" href="https://www.youtube.com/watch?v=W2pVpefAtA8" target="_blank" rel="noopener">Unstoppable Cloud with Skynet and Akash</a><span class="v">Talk &middot; Akash Network</span><span class="y">YouTube</span></li>
-              <li><a class="t" href="https://www.youtube.com/watch?v=rKQG-0lkcRg" target="_blank" rel="noopener">Mr. Beacon Podcast</a><span class="v">Interview</span><span class="y">YouTube</span></li>
-              <li><a class="t" href="https://www.youtube.com/watch?v=G8K0H6OsBes&amp;t=523s" target="_blank" rel="noopener">Meraki is a Platform</a><span class="v">Talk &middot; Cisco Meraki</span><span class="y">YouTube</span></li>
+              <li><a class="t" href="https://nebius.com/events/webinar-build-an-expert-agentic-slack-bot" target="_blank" rel="noopener">Build an expert agentic Slack bot with OpenClaw, Nebius Token Factory, and Tavily</a><span class="v">Webinar &middot; Nebius</span><span class="y">2026</span></li>
+              <li><a class="t" href="https://www.youtube.com/watch?v=SV3gGzs6Ru8" target="_blank" rel="noopener">Omi Workshop at AI in the Physical World</a><span class="v">Workshop &middot; Omi</span><span class="y">2025</span></li>
+              <li><a class="t" href="https://www.youtube.com/watch?v=YR_peeGu7so" target="_blank" rel="noopener">Dev Camp: Building Agents during EthSF, Day Two</a><span class="v">Bootcamp &middot; Dabl Club</span><span class="y">2025</span></li>
+              <li><a class="t" href="https://www.youtube.com/watch?v=yCDlbM9uu7o" target="_blank" rel="noopener">Meet MobileCoin: Developer Bounties and Grants</a><span class="v">AMA &middot; MobileCoin</span><span class="y">2022</span></li>
+              <li><a class="t" href="https://www.youtube.com/watch?v=0uN-TPCwtCg" target="_blank" rel="noopener">Hackathon Workshop on Akash</a><span class="v">Workshop &middot; Akash Network</span><span class="y">2021</span></li>
+              <li><a class="t" href="https://www.youtube.com/live/ujrfTGrpSRg?t=2429" target="_blank" rel="noopener">IT Think Tank Meet-up at Meraki</a><span class="v">Talk &middot; IT Think Tank</span><span class="y">2016</span></li>
             </ul>
           </div>
           <div>
             <h3>Writing</h3>
             <ul class="list">
-              <li><a class="t" href="https://akash.network/docs/getting-started/quickstart-guides/akash-cli/" target="_blank" rel="noopener">Akash CLI Quickstart Guide</a><span class="v">Docs &middot; Akash Network</span><span class="y">10 min</span></li>
-              <li><a class="t" href="https://akash.network/blog/winners-of-the-akash-solana-hackathon/" target="_blank" rel="noopener">Winners of the Akash Solana Hackathon</a><span class="v">Blog &middot; Akash Network</span><span class="y">5 min</span></li>
-              <li><a class="t" href="https://www.sumologic.com/blog/continuous-intelligence-report-insights-2020" target="_blank" rel="noopener">Continuous Intelligence Report Insights 2020</a><span class="v">Report &middot; Sumo Logic</span><span class="y">8 min</span></li>
+              <li><a class="t" href="https://akash.network/docs/developers/deployment/cli/" target="_blank" rel="noopener">Akash CLI Quickstart Guide</a><span class="v">Guide &middot; Akash Network</span><span class="y">Docs</span></li>
+              <li><a class="t" href="https://akash.network/blog/winners-of-the-akash-solana-hackathon/" target="_blank" rel="noopener">Winners of the Akash Solana Hackathon</a><span class="v">Blog &middot; Akash Network</span><span class="y">2021</span></li>
+              <li><a class="t" href="https://www.sumologic.com/blog/continuous-intelligence-report-insights-2020" target="_blank" rel="noopener">Continuous Intelligence Report Insights 2020</a><span class="v">Report &middot; Sumo Logic</span><span class="y">2020</span></li>
               <li><a class="t" href="https://developer.cisco.com/meraki/" target="_blank" rel="noopener">Meraki Developers</a><span class="v">Publication &middot; Cisco</span><span class="y">2016</span></li>
             </ul>
-            <h3 style="margin-top:2.5rem">Recognition</h3>
+            <h3>Recognition</h3>
             <ul class="list">
               <li><span class="t">Distinguished Speaker Award</span><span class="v">Cisco Live</span><span class="y">2018</span></li>
               <li><span class="t">New Product of the Year</span><span class="v">Occupational Health &amp; Safety</span><span class="y">2012</span></li>
@@ -573,6 +816,7 @@
               <li><span class="t">Nominee, Best Use of GPS or Location Technology</span><span class="v">The Webby Awards</span><span class="y">2011</span></li>
               <li><span class="t">Ken Ernst Award for Strategy &amp; Innovation</span><span class="v">Accenture</span><span class="y">2010</span></li>
             </ul>
+          </div>
           </div>
         </div>
       </div>
@@ -584,30 +828,48 @@
         <div class="section__head">
           <p class="eyebrow">Events</p>
           <h2 class="section__title">Rooms full of <em>builders</em></h2>
-          <p class="section__note">A selection from the last two years. Most of it at Frontier Tower in San Francisco.</p>
+          <p class="section__note">A selection from 2021 to 2026, most of it at Frontier Tower in San Francisco.</p>
         </div>
         <div class="section__body" data-reveal>
           <div class="table-wrap">
             <table class="ledger-table">
+              <caption class="sr-only">Selected events with location, date, and attendance</caption>
               <thead>
                 <tr><th scope="col">Event</th><th scope="col">Where</th><th scope="col">When</th><th scope="col" class="num">Attendance</th></tr>
               </thead>
               <tbody>
-                <tr><td class="name"><a href="http://dablclub.com/tour" target="_blank" rel="noopener">Polygon DevX Tour</a></td><td>Global tour</td><td class="when">2024</td><td class="num">1,000+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/vibe-space-0b4b" target="_blank" rel="noopener">Vibe Space SF</a></td><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">813+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/vibe-week-b593" target="_blank" rel="noopener">VibeWeek Demo Day: Pitch to AI VCs</a></td><td>TechWeek SF</td><td class="when">Oct 2025</td><td class="num">494+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/crypto-summit" target="_blank" rel="noopener">Viva City Crypto Summit</a></td><td>San Francisco</td><td class="when">2024</td><td class="num">400+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/ai.summit" target="_blank" rel="noopener">Viva City AI Summit</a></td><td>San Francisco</td><td class="when">2024</td><td class="num">350+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/vibe-week-6d71" target="_blank" rel="noopener">Vibe Space: Hacktoberfest</a></td><td>TechWeek SF</td><td class="when">Oct 2025</td><td class="num">325+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/ethereum-at-frontiertower" target="_blank" rel="noopener">Ethereum is Coming Home</a></td><td>Frontier Tower, SF</td><td class="when">2024</td><td class="num">280+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/build-on-aeternity-sf-hackathon-frontier" target="_blank" rel="noopener">Build on Aeternity Hackathon</a></td><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">244+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/mcp-night-a96e" target="_blank" rel="noopener">MCP Demo Day</a></td><td>San Francisco</td><td class="when">Sep 2025</td><td class="num">180+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/ai-infra-meetup" target="_blank" rel="noopener">AI/ML Infra Meetup</a></td><td>San Francisco</td><td class="when">Jul 2025</td><td class="num">160+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/TokenizeAI-SF" target="_blank" rel="noopener">Tokenize! AI</a></td><td>TechWeek SF</td><td class="when">Oct 2025</td><td class="num">150+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://x.com/opencolin/status/1778805156718731325" target="_blank" rel="noopener">Polygon DevX Tour</a></th><td>Global tour</td><td class="when">2024</td><td class="num">1,000+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/vibe-space-0b4b" target="_blank" rel="noopener">Vibe Space SF</a></th><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">813+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/vibe-week-b593" target="_blank" rel="noopener">VibeWeek Demo Day: Pitch to AI VCs</a></th><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">494+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/crypto-summit" target="_blank" rel="noopener">Viva City Crypto Summit</a></th><td>Frontier Tower, SF</td><td class="when">Jul 2025</td><td class="num">400+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/ai.summit" target="_blank" rel="noopener">Viva City AI Summit</a></th><td>Frontier Tower, SF</td><td class="when">Jul 2025</td><td class="num">350+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/vibe-week-6d71" target="_blank" rel="noopener">Vibe Space: Hacktoberfest</a></th><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">325+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/ethereum-at-frontiertower" target="_blank" rel="noopener">Ethereum is Coming Home</a></th><td>Online</td><td class="when">Jul 2025</td><td class="num">280+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/mcp-night-a96e" target="_blank" rel="noopener">MCP Demo Day</a></th><td>Frontier Tower, SF</td><td class="when">Sep 2025</td><td class="num">180+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/ai-infra-sf" target="_blank" rel="noopener">AI/ML Infra Meetup</a></th><td>Frontier Tower, SF</td><td class="when">Sep 2025</td><td class="num">160+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/TokenizeAI-SF" target="_blank" rel="noopener">Tokenize! AI</a></th><td>TechWeek SF</td><td class="when">Oct 2025</td><td class="num">150+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/recruiting-night-frontier-tower-infrastr" target="_blank" rel="noopener">Recruiting Night at Frontier Tower</a></th><td>Frontier Tower, SF</td><td class="when">Sep 2025</td><td class="num">120+</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="hackathons">Hackathons organized or led: <b>omiHacks 2025</b> ($30K in prizes), <b>PL Genesis</b> ($250K+, global), <b>SensAI SF</b>, the <b>Aeternity Blockchain Hackathon</b> (lead organizer, 50+ developers mentored), and the <b>Akash &times; Solana Hackathon</b> ($15K, every entrant won a prize).</p>
+          <h3 class="table-title">Hackathons &amp; partner events</h3>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <caption class="sr-only">Hackathons and partner events with location, date, and scale</caption>
+              <thead>
+                <tr><th scope="col">Event</th><th scope="col">Where</th><th scope="col">When</th><th scope="col" class="num">Scale</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" class="name">BuilderShip</th><td>San Francisco Bay</td><td class="when">2026</td><td class="num">909 registered</td></tr>
+                <tr><th scope="row" class="name"><a href="https://xrbootcamp.com/sensai-hack-world-tour-2025" target="_blank" rel="noopener">SensAI Hack San Francisco</a></th><td>Frontier Tower, SF</td><td class="when">Dec 2025</td><td class="num">151 hackers &middot; $10K</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/omihacks" target="_blank" rel="noopener">omiHacks 2025</a></th><td>Frontier Tower, SF</td><td class="when">Nov 2025</td><td class="num">$30K in prizes</td></tr>
+                <tr><th scope="row" class="name"><a href="https://experiment.remyx.ai/" target="_blank" rel="noopener">Experiment 2025</a></th><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">AI unconference</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/build-on-aeternity-sf-hackathon-frontier" target="_blank" rel="noopener">Build on Aeternity Hackathon</a></th><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">244+ attendees</td></tr>
+                <tr><th scope="row" class="name"><a href="https://www.plgenesis.com/" target="_blank" rel="noopener">PL Genesis</a></th><td>Online</td><td class="when">2025</td><td class="num">$250K+ in prizes</td></tr>
+                <tr><th scope="row" class="name"><a href="https://akash.network/blog/winners-of-the-akash-solana-hackathon/" target="_blank" rel="noopener">Akash &times; Solana Hackathon</a></th><td>Online</td><td class="when">2021</td><td class="num">$15K in prizes</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -621,11 +883,11 @@
           <p class="section__note">Programs that turn an audience into a network of people who ship.</p>
         </div>
         <div class="section__body">
-          <p class="lede" data-reveal>Dabl Club started as a meetup and became the developer relations company: 84,000 builders, city clubs in 20+ countries, and a team of DevRel engineers who run bootcamps, demo days, and grant support.</p>
+          <p class="lede" data-reveal>Dabl Club is a developer relations company built on local clubs: 84,000 builders, chapters in 20+ countries, and a team of DevRel engineers who run bootcamps, demo days, and grant support.</p>
           <div class="community-stats" data-reveal>
-            <div class="stat"><div class="stat__num" data-count="84000" data-suffix="+">84,000+</div><div class="stat__label">Club members</div></div>
-            <div class="stat"><div class="stat__num" data-count="300" data-suffix="+">300+</div><div class="stat__label">Events organized</div></div>
-            <div class="stat"><div class="stat__num" data-count="20" data-suffix="+">20+</div><div class="stat__label">Countries</div></div>
+            <div class="stat"><div class="stat__num"><span class="sr-only">84,000+</span><span aria-hidden="true" data-count="84000" data-suffix="+">84,000+</span></div><div class="stat__label">Club members</div></div>
+            <div class="stat"><div class="stat__num"><span class="sr-only">300+</span><span aria-hidden="true" data-count="300" data-suffix="+">300+</span></div><div class="stat__label">Events organized</div></div>
+            <div class="stat"><div class="stat__num"><span class="sr-only">20+</span><span aria-hidden="true" data-count="20" data-suffix="+">20+</span></div><div class="stat__label">Countries</div></div>
           </div>
           <ul class="programs" data-reveal>
             <li>
@@ -635,12 +897,12 @@
             </li>
             <li>
               <span class="k">Omi</span>
-              <h3><a class="t" href="https://omiai.notion.site/ambassadors" target="_blank" rel="noopener">Omi AI Ambassadors</a></h3>
+              <h3><a class="t" href="https://omiai.notion.site/ambassadors" target="_blank" rel="noopener">Omi Ambassadors</a></h3>
               <p>Evangelists for an open-source AI wearable. Hackathon participation, developer onboarding, and demo content for technical audiences.</p>
             </li>
             <li>
               <span class="k">Akash Network</span>
-              <h3><a class="t" href="https://www.prnewswire.com/news-releases/akash-launches-developer-grant-program-to-support-open-source-projects-and-decentralized-web-development-301347847.html" target="_blank" rel="noopener">Akash Community Grants</a></h3>
+              <h3><a class="t" href="https://www.prnewswire.com/news-releases/akash-launches-developer-grant-program-to-support-open-source-projects-and-decentralized-web-development-301347847.html" target="_blank" rel="noopener">Akash Developer Grant Program</a></h3>
               <p>A $3M grant program funding open-source projects on a decentralized cloud, from evaluation through ecosystem partnerships.</p>
             </li>
             <li>
@@ -651,7 +913,7 @@
           </ul>
         </div>
       </div>
-      <div class="marquee marquee--cities" aria-label="Dabl Club cities" style="margin-top: clamp(3rem, 6vw, 5rem); border-bottom: 0;">
+      <div class="marquee marquee--cities" role="group" aria-label="Dabl Club cities">
         <div class="marquee__track">
           <ul class="marquee__list">
             <li>San Francisco</li><li>New York City</li><li>Lisbon</li><li>Porto</li><li>Paris</li><li>Jaipur</li><li>Abuja</li><li>Lima</li><li>Taipei</li><li>Denver</li>
@@ -672,12 +934,12 @@
         </div>
         <div class="section__body voices" data-reveal>
           <blockquote>
-            <p>Colin is someone that gets sh*t done. He's not only resourceful, but can be trusted to deliver and own a product. This is the highest compliment I can give.</p>
+            <p>Colin is someone that gets sh*t done. He&rsquo;s not only resourceful, but can be trusted to deliver and own a product. This is the highest compliment I can give.</p>
             <footer>Clemens Wan</footer>
           </blockquote>
           <blockquote>
             <p>Simply put, things happened with Colin around, and he was always a pleasure to work with.</p>
-            <footer>Christopher Kocurek &middot; ConsenSys</footer>
+            <footer>Christopher Kocurek &middot; Consensys</footer>
           </blockquote>
         </div>
       </div>
@@ -688,22 +950,22 @@
       <div class="wrap contact__grid">
         <div>
           <p class="eyebrow">Contact</p>
-          <h2>Let's build something people <em>join</em>.</h2>
+          <h2>Let&rsquo;s build something people <em>join</em>.</h2>
           <p class="contact__deck">Developer relations, community programs, agent infrastructure, or technical content. If you are building for developers, I would like to hear about it.</p>
           <div class="contact__cta">
-            <a class="btn btn--primary" data-magnetic href="https://calendar.app.google/Av3pXzUJz33SFM8o8" target="_blank" rel="noopener">
+            <a class="btn btn--primary" data-magnetic href="https://calendar.app.google/c8RrHxDgi3D4GnGC7" target="_blank" rel="noopener">
               Book a call with Colin
               <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </a>
           </div>
         </div>
         <ul class="contact__links" data-reveal>
-          <li><a href="https://x.com/dablclaw" target="_blank" rel="noopener"><span class="k">X</span><span class="v">@dablclaw</span></a></li>
-          <li><a href="https://github.com/opencolin" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">@opencolin</span></a></li>
           <li><a href="https://www.linkedin.com/in/wifi" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">in/wifi</span></a></li>
+          <li><a href="https://x.com/opencolin" target="_blank" rel="noopener"><span class="k">X</span><span class="v">@opencolin</span></a></li>
           <li><a href="https://t.me/colinai" target="_blank" rel="noopener"><span class="k">Telegram</span><span class="v">@colinai</span></a></li>
+          <li><a href="https://github.com/opencolin" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">@opencolin</span></a></li>
           <li><a href="https://farcaster.xyz/colo" target="_blank" rel="noopener"><span class="k">Farcaster</span><span class="v">@colo</span></a></li>
-          <li><a href="https://colin.chat" target="_blank" rel="noopener"><span class="k">Portfolio</span><span class="v">colin.chat</span></a></li>
+          <li><a href="https://colin.chat" target="_blank" rel="noopener"><span class="k">Intros</span><span class="v">colin.chat</span></a></li>
         </ul>
       </div>
     </section>
@@ -714,6 +976,7 @@
       <span>&copy; 2026 Colin Lowenberg</span>
       <span>San Francisco, California</span>
       <span>No trackers. No cookies.</span>
+      <button class="footer__motion" id="motion-toggle" type="button" hidden>Pause motion</button>
       <a href="https://github.com/opencolin/lowenberg.com" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
   </footer>
