@@ -9,8 +9,8 @@ Last updated 2026-12-03 for whoever picks this up next, human or agent. The firs
 | Item | State |
 |---|---|
 | Working branch | `claude/zen-galileo-vxp351`. Review fixes land here. |
-| `main` | Created on 2026-12-02 from the October site. It is Vercel's production branch. |
-| Pull request | [opencolin/lowenberg.com#1](https://github.com/opencolin/lowenberg.com/pull/1), the working branch into `main`. Merging it publishes the reviewed site. |
+| `main` | Vercel's production branch. Created on 2026-12-02 from the October site; the reviewed site was merged into it on 2026-12-03. |
+| Pull request | [opencolin/lowenberg.com#1](https://github.com/opencolin/lowenberg.com/pull/1) merged the reviewed site into `main` on 2026-12-03, at Colin's request, and production has served it since. New work goes on the working branch and reaches production through a new pull request. |
 | GitHub default branch | Still the working branch. It needs changing to `main` in the repository's settings (Settings, General, Default branch). |
 | Hosting | Vercel project `lowenberg-com` in the `dablclub` team, linked to this repository. No build step, no framework preset. Every push gets a preview deployment; pushes to `main` go to production. |
 | Production URL | https://lowenberg-com.vercel.app/ |
