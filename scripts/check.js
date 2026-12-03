@@ -2,11 +2,11 @@
 /* Smoke test for lowenberg.com.
    Usage: node scripts/check.js [baseUrl] [outDir]
    Serve the repo first, e.g.  python3 -m http.server 8123 --bind 127.0.0.1
-   Renders five viewport/theme combinations, saves screenshots to outDir, and
+   Renders six viewport/theme combinations, saves screenshots to outDir, and
    reports console errors, failed requests, horizontal overflow, invalid JSON-LD,
    a clipped hero name, a wrapped nav brand, any wrapped row in the hero "Now"
-   list, and a "Let's connect" block that is missing or has slipped down the
-   page. Every page is loaded under the Content-Security-Policy from
+   list, and a "Let's connect" block that is missing, has slipped down the
+   page, or does not fit in the first screen of a phone. Every page is loaded under the Content-Security-Policy from
    vercel.json, so anything the policy would block in production shows up
    here as a console error. Exits 1 if anything is wrong. */
 
@@ -98,6 +98,8 @@ function missingScriptHashes(csp) {
         nameClip,
         brandWraps: !!brand && brand.getBoundingClientRect().height > 40,
         connectTop: top('#connect'),
+        connectBottom: (() => { const el = document.querySelector('#connect'); return el ? el.getBoundingClientRect().bottom + window.scrollY : null; })(),
+        deckTop: top('.hero__deck'),
         connectLinks: document.querySelectorAll('#connect a[href]').length,
         cardTop: top('.hero__card'),
         ledgerTop: top('.ledger'),
@@ -117,7 +119,8 @@ function missingScriptHashes(csp) {
     else {
       if (m.connectTop > m.ledgerTop) issues.push(`${name}: connect block is below the numbers strip`);
       if (m.oneColumn && m.connectTop > m.cardTop) issues.push(`${name}: connect block is below the portrait on one column`);
-      if (m.oneColumn && m.connectTop > viewport.height) issues.push(`${name}: connect block starts below the first screen (${Math.round(m.connectTop)}px)`);
+      if (m.oneColumn && m.connectTop > m.deckTop) issues.push(`${name}: connect block is below the introduction on one column`);
+      if (m.oneColumn && m.connectBottom > viewport.height) issues.push(`${name}: connect block does not fit in the first screen (ends at ${Math.round(m.connectBottom)}px of ${viewport.height})`);
     }
     if (m.ld !== 'valid') issues.push(`${name}: JSON-LD ${m.ld}`);
     console.log(`${name}: now card widths ${m.nowWidths.join(',')}`);
@@ -130,7 +133,9 @@ function missingScriptHashes(csp) {
   await run('desktop-light', { width: 1440, height: 900 }, 'light');
   await run('laptop-light', { width: 1024, height: 768 }, 'light');
   await run('tablet-dark', { width: 820, height: 1180 }, 'dark');
-  await run('phone-light', { width: 390, height: 844 }, 'light');
+  // Phone heights are what the browser shows with its toolbars up, not the screen size.
+  await run('phone-light', { width: 390, height: 664 }, 'light');
+  await run('small-phone-dark', { width: 375, height: 548 }, 'dark');
 
   // The 404 page shares the stylesheet and the policy.
   {

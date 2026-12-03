@@ -44,7 +44,7 @@ The repository is linked to a Vercel project. Pushing to `main` deploys to produ
 ## Editing content
 
 - **Roles, numbers, timeline, projects, talks, events** live directly in `index.html`, each in a clearly labeled section.
-- **Contact links** appear twice: in "Let's connect" at the foot of the hero (`#connect`), which is what people see first on a phone, and in the closing section. Change both together.
+- **Contact links** appear twice: in "Let's connect" in the hero (`#connect`), which sits directly under the name on a phone so all six links are on the first screen, and in the closing section. Change both together.
 - **The booking link** appears four times (nav, mobile menu, hero, closing section).
 - **Project filters** use the `data-tags` attribute on each `.project` item; the chips in `.filters` match on those tags. Keep the card count a multiple of 6.
 - **Ledger numbers** animate from `data-count` and `data-suffix`; the text inside is the resting value shown before JavaScript runs, and the `.sr-only` copy beside it is what screen readers hear. Change all of them together.
