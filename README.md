@@ -52,7 +52,7 @@ The repository is linked to a Vercel project. Pushing to `main` deploys to produ
 - **Company logos** are in the marquee twice (the loop needs two identical lists). Add one with `python3 scripts/logo.py <transparent.png> <name>`, then add the `<img>` to both lists.
 - **Colors and type** are tokens at the top of `css/styles.css`. Light theme values sit in the `prefers-color-scheme: light` block and the `[data-theme="light"]` block; keep them identical.
 
-- **Styles and scripts** must live in the files. `vercel.json` sends a Content-Security-Policy that ignores `style="..."` attributes and blocks inline scripts other than the two theme snippets, which it allows by hash. If you edit either snippet, the smoke test prints the hash to put in `vercel.json`.
+- **Styles and scripts** must live in the files. `vercel.json` sends a Content-Security-Policy that ignores `style="..."` attributes and blocks inline scripts other than the two snippets in the head of `index.html` (stored theme and motion pause) and `404.html` (stored theme), which it allows by hash. If you edit either snippet, the smoke test prints the hash to put in `vercel.json`.
 
 Fonts (Newsreader, Geist, Geist Mono) are served from `assets/fonts/` with system fallbacks.
 
