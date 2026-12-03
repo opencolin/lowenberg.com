@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Colin Lowenberg</title>
+  <title>Colin Lowenberg &middot; Developer Relations for AI Agents</title>
   <meta name="description" content="Colin Lowenberg is a developer relations engineer in San Francisco. Twenty years of building networks: wireless, APIs, developer communities, and now AI agents.">
   <meta name="author" content="Colin Lowenberg">
   <link rel="canonical" href="https://lowenberg.com/">
@@ -14,16 +14,22 @@
   <meta property="og:image" content="https://lowenberg.com/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Colin Lowenberg. Developer relations, AI agents, San Francisco. Twenty years of building networks.">
+  <meta property="og:site_name" content="Colin Lowenberg">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@opencolin">
   <meta name="twitter:creator" content="@opencolin">
+  <meta name="twitter:image:alt" content="Colin Lowenberg. Developer relations, AI agents, San Francisco. Twenty years of building networks.">
   <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f2f0eb" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/colin.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/newsreader-roman.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/newsreader-italic.woff2">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     (function () {
@@ -38,33 +44,57 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Colin Lowenberg",
-    "url": "https://lowenberg.com/",
-    "image": "https://lowenberg.com/assets/colin.jpg",
-    "jobTitle": "Head of Developer Relations",
-    "address": { "@type": "PostalAddress", "addressLocality": "San Francisco", "addressRegion": "CA", "addressCountry": "US" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "The University of Texas at Austin" },
-    "worksFor": [
-      { "@type": "Organization", "name": "Luxor Agent Cloud", "url": "https://luxor.ai/" },
-      { "@type": "Organization", "name": "AISA", "url": "https://aisa.one/" },
-      { "@type": "Organization", "name": "Dabl Club", "url": "https://dablclub.com/" }
-    ],
-    "memberOf": { "@type": "Organization", "name": "Nebius Fellow Program", "url": "https://nebius.com/fellows" },
-    "sameAs": [
-      "https://x.com/opencolin",
-      "https://github.com/opencolin",
-      "https://www.linkedin.com/in/wifi",
-      "https://t.me/colinai",
-      "https://farcaster.xyz/colo",
-      "https://colin.chat"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://lowenberg.com/#website",
+        "url": "https://lowenberg.com/",
+        "name": "Colin Lowenberg",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "https://lowenberg.com/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://lowenberg.com/#webpage",
+        "url": "https://lowenberg.com/",
+        "name": "Colin Lowenberg",
+        "isPartOf": { "@id": "https://lowenberg.com/#website" },
+        "mainEntity": { "@id": "https://lowenberg.com/#person" },
+        "dateModified": "2026-12-02"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://lowenberg.com/#person",
+        "name": "Colin Lowenberg",
+        "url": "https://lowenberg.com/",
+        "image": "https://lowenberg.com/assets/colin.jpg",
+        "description": "Developer relations engineer in San Francisco. Twenty years of building networks: wireless, APIs, developer communities, and now AI agents.",
+        "jobTitle": "Head of Developer Relations",
+        "address": { "@type": "PostalAddress", "addressLocality": "San Francisco", "addressRegion": "CA", "addressCountry": "US" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "The University of Texas at Austin" },
+        "knowsAbout": ["Developer relations", "AI agents", "Developer communities", "Hackathons", "APIs", "Wireless networking"],
+        "worksFor": [
+          { "@type": "Organization", "name": "Luxor Agent Cloud", "url": "https://luxor.ai/" },
+          { "@type": "Organization", "name": "AISA", "url": "https://aisa.one/" },
+          { "@type": "Organization", "name": "Dabl Club", "url": "https://dablclub.com/" }
+        ],
+        "memberOf": { "@type": "Organization", "name": "Nebius Fellow Program", "url": "https://nebius.com/fellows" },
+        "sameAs": [
+          "https://x.com/opencolin",
+          "https://github.com/opencolin",
+          "https://www.linkedin.com/in/wifi",
+          "https://t.me/colinai",
+          "https://farcaster.xyz/colo",
+          "https://colin.chat"
+        ]
+      }
     ]
   }
   </script>
 </head>
 <body>
 
-  <a class="skip" href="#work">Skip to content</a>
+  <a class="skip" href="#top">Skip to content</a>
 
   <header class="nav" id="nav">
     <div class="wrap nav__inner">
@@ -115,7 +145,7 @@
     </div>
   </nav>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
 
     <!-- ============ Hero ============ -->
     <section class="hero" id="hero">
@@ -153,7 +183,7 @@
 
         <aside class="hero__card hero__fade hero__fade--late" aria-label="Current roles">
           <figure class="hero__portrait">
-            <img src="assets/colin.jpg" alt="Colin Lowenberg" width="640" height="640" fetchpriority="high">
+            <picture><source srcset="assets/colin.webp" type="image/webp"><img src="assets/colin.jpg" alt="Colin Lowenberg" width="640" height="640" fetchpriority="high" decoding="async"></picture>
             <figcaption>San Francisco, CA</figcaption>
           </figure>
           <div class="hero__now">
@@ -175,27 +205,27 @@
       <div class="wrap">
         <div class="ledger__grid">
           <div class="stat">
-            <div class="stat__num" data-count="84000" data-suffix="+">84,000+</div>
+            <div class="stat__num"><span class="sr-only">84,000+</span><span aria-hidden="true" data-count="84000" data-suffix="+">84,000+</span></div>
             <div class="stat__label">Builders in Dabl Club</div>
           </div>
           <div class="stat">
-            <div class="stat__num" data-count="85000" data-suffix="+">85,000+</div>
+            <div class="stat__num"><span class="sr-only">85,000+</span><span aria-hidden="true" data-count="85000" data-suffix="+">85,000+</span></div>
             <div class="stat__label">Newsletter subscribers</div>
           </div>
           <div class="stat">
-            <div class="stat__num" data-count="250" data-suffix="+">250+</div>
+            <div class="stat__num"><span class="sr-only">250+</span><span aria-hidden="true" data-count="250" data-suffix="+">250+</span></div>
             <div class="stat__label">Events produced</div>
           </div>
           <div class="stat">
-            <div class="stat__num" data-count="100" data-suffix="+">100+</div>
+            <div class="stat__num"><span class="sr-only">100+</span><span aria-hidden="true" data-count="100" data-suffix="+">100+</span></div>
             <div class="stat__label">Open-source repositories</div>
           </div>
           <div class="stat">
-            <div class="stat__num" data-count="20" data-suffix="+">20+</div>
+            <div class="stat__num"><span class="sr-only">20+</span><span aria-hidden="true" data-count="20" data-suffix="+">20+</span></div>
             <div class="stat__label">Countries with local clubs</div>
           </div>
           <div class="stat">
-            <div class="stat__num" data-count="2">2</div>
+            <div class="stat__num"><span class="sr-only">2</span><span aria-hidden="true" data-count="2">2</span></div>
             <div class="stat__label">US patents</div>
           </div>
         </div>
@@ -438,6 +468,7 @@
             <button class="chip" type="button" data-filter="community" aria-pressed="false">Community</button>
             <button class="chip" type="button" data-filter="fun" aria-pressed="false">Fun</button>
           </div>
+          <p class="sr-only" role="status" id="projects-status"></p>
 
           <ul class="projects__grid" id="projects-grid" data-reveal>
             <li class="project" data-tags="luxor agents">
@@ -798,38 +829,40 @@
         <div class="section__body" data-reveal>
           <div class="table-wrap">
             <table class="ledger-table">
+              <caption class="sr-only">Selected events with location, date and attendance</caption>
               <thead>
                 <tr><th scope="col">Event</th><th scope="col">Where</th><th scope="col">When</th><th scope="col" class="num">Attendance</th></tr>
               </thead>
               <tbody>
-                <tr><td class="name"><a href="https://x.com/opencolin/status/1778805156718731325" target="_blank" rel="noopener">Polygon DevX Tour</a></td><td>Global tour</td><td class="when">2024</td><td class="num">1,000+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/vibe-space-0b4b" target="_blank" rel="noopener">Vibe Space SF</a></td><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">813+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/vibe-week-b593" target="_blank" rel="noopener">VibeWeek Demo Day: Pitch to AI VCs</a></td><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">494+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/crypto-summit" target="_blank" rel="noopener">Viva City Crypto Summit</a></td><td>Frontier Tower, SF</td><td class="when">Jul 2025</td><td class="num">400+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/ai.summit" target="_blank" rel="noopener">Viva City AI Summit</a></td><td>Frontier Tower, SF</td><td class="when">Jul 2025</td><td class="num">350+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/vibe-week-6d71" target="_blank" rel="noopener">Vibe Space: Hacktoberfest</a></td><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">325+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/ethereum-at-frontiertower" target="_blank" rel="noopener">Ethereum is Coming Home</a></td><td>Online</td><td class="when">Jul 2025</td><td class="num">280+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/mcp-night-a96e" target="_blank" rel="noopener">MCP Demo Day</a></td><td>Frontier Tower, SF</td><td class="when">Sep 2025</td><td class="num">180+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/ai-infra-sf" target="_blank" rel="noopener">AI/ML Infra Meetup</a></td><td>Frontier Tower, SF</td><td class="when">Sep 2025</td><td class="num">160+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/TokenizeAI-SF" target="_blank" rel="noopener">Tokenize! AI</a></td><td>TechWeek SF</td><td class="when">Oct 2025</td><td class="num">150+</td></tr>
-                <tr><td class="name"><a href="https://luma.com/recruiting-night-frontier-tower-infrastr" target="_blank" rel="noopener">Recruiting Night at Frontier Tower</a></td><td>Frontier Tower, SF</td><td class="when">Sep 2025</td><td class="num">120+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://x.com/opencolin/status/1778805156718731325" target="_blank" rel="noopener">Polygon DevX Tour</a></th><td>Global tour</td><td class="when">2024</td><td class="num">1,000+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/vibe-space-0b4b" target="_blank" rel="noopener">Vibe Space SF</a></th><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">813+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/vibe-week-b593" target="_blank" rel="noopener">VibeWeek Demo Day: Pitch to AI VCs</a></th><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">494+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/crypto-summit" target="_blank" rel="noopener">Viva City Crypto Summit</a></th><td>Frontier Tower, SF</td><td class="when">Jul 2025</td><td class="num">400+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/ai.summit" target="_blank" rel="noopener">Viva City AI Summit</a></th><td>Frontier Tower, SF</td><td class="when">Jul 2025</td><td class="num">350+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/vibe-week-6d71" target="_blank" rel="noopener">Vibe Space: Hacktoberfest</a></th><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">325+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/ethereum-at-frontiertower" target="_blank" rel="noopener">Ethereum is Coming Home</a></th><td>Online</td><td class="when">Jul 2025</td><td class="num">280+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/mcp-night-a96e" target="_blank" rel="noopener">MCP Demo Day</a></th><td>Frontier Tower, SF</td><td class="when">Sep 2025</td><td class="num">180+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/ai-infra-sf" target="_blank" rel="noopener">AI/ML Infra Meetup</a></th><td>Frontier Tower, SF</td><td class="when">Sep 2025</td><td class="num">160+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/TokenizeAI-SF" target="_blank" rel="noopener">Tokenize! AI</a></th><td>TechWeek SF</td><td class="when">Oct 2025</td><td class="num">150+</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/recruiting-night-frontier-tower-infrastr" target="_blank" rel="noopener">Recruiting Night at Frontier Tower</a></th><td>Frontier Tower, SF</td><td class="when">Sep 2025</td><td class="num">120+</td></tr>
               </tbody>
             </table>
           </div>
           <h3 class="table-title">Hackathons &amp; partner events</h3>
           <div class="table-wrap">
             <table class="ledger-table">
+              <caption class="sr-only">Hackathons and partner events with location, date and scale</caption>
               <thead>
                 <tr><th scope="col">Event</th><th scope="col">Where</th><th scope="col">When</th><th scope="col" class="num">Scale</th></tr>
               </thead>
               <tbody>
-                <tr><td class="name">BuilderShip</td><td>San Francisco Bay</td><td class="when">2026</td><td class="num">909 registered</td></tr>
-                <tr><td class="name"><a href="https://xrbootcamp.com/sensai-hack-world-tour-2025" target="_blank" rel="noopener">SensAI Hack San Francisco</a></td><td>Frontier Tower, SF</td><td class="when">Dec 2025</td><td class="num">151 hackers &middot; $10K</td></tr>
-                <tr><td class="name"><a href="https://luma.com/omihacks" target="_blank" rel="noopener">omiHacks 2025</a></td><td>Frontier Tower, SF</td><td class="when">Nov 2025</td><td class="num">$30K in prizes</td></tr>
-                <tr><td class="name"><a href="https://experiment.remyx.ai/" target="_blank" rel="noopener">Experiment 2025</a></td><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">AI unconference</td></tr>
-                <tr><td class="name"><a href="https://luma.com/build-on-aeternity-sf-hackathon-frontier" target="_blank" rel="noopener">Build on Aeternity Hackathon</a></td><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">244+ &middot; 50+ mentored</td></tr>
-                <tr><td class="name"><a href="https://www.plgenesis.com/" target="_blank" rel="noopener">PL Genesis</a></td><td>Online</td><td class="when">2025</td><td class="num">$250K+ in prizes</td></tr>
-                <tr><td class="name"><a href="https://akash.network/blog/winners-of-the-akash-solana-hackathon/" target="_blank" rel="noopener">Akash &times; Solana Hackathon</a></td><td>Online</td><td class="when">2021</td><td class="num">$15K in prizes</td></tr>
+                <tr><th scope="row" class="name">BuilderShip</th><td>San Francisco Bay</td><td class="when">2026</td><td class="num">909 registered</td></tr>
+                <tr><th scope="row" class="name"><a href="https://xrbootcamp.com/sensai-hack-world-tour-2025" target="_blank" rel="noopener">SensAI Hack San Francisco</a></th><td>Frontier Tower, SF</td><td class="when">Dec 2025</td><td class="num">151 hackers &middot; $10K</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/omihacks" target="_blank" rel="noopener">omiHacks 2025</a></th><td>Frontier Tower, SF</td><td class="when">Nov 2025</td><td class="num">$30K in prizes</td></tr>
+                <tr><th scope="row" class="name"><a href="https://experiment.remyx.ai/" target="_blank" rel="noopener">Experiment 2025</a></th><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">AI unconference</td></tr>
+                <tr><th scope="row" class="name"><a href="https://luma.com/build-on-aeternity-sf-hackathon-frontier" target="_blank" rel="noopener">Build on Aeternity Hackathon</a></th><td>Frontier Tower, SF</td><td class="when">Oct 2025</td><td class="num">244+ &middot; 50+ mentored</td></tr>
+                <tr><th scope="row" class="name"><a href="https://www.plgenesis.com/" target="_blank" rel="noopener">PL Genesis</a></th><td>Online</td><td class="when">2025</td><td class="num">$250K+ in prizes</td></tr>
+                <tr><th scope="row" class="name"><a href="https://akash.network/blog/winners-of-the-akash-solana-hackathon/" target="_blank" rel="noopener">Akash &times; Solana Hackathon</a></th><td>Online</td><td class="when">2021</td><td class="num">$15K in prizes</td></tr>
               </tbody>
             </table>
           </div>
@@ -848,9 +881,9 @@
         <div class="section__body">
           <p class="lede" data-reveal>Dabl Club is a developer relations company built on local clubs: 84,000 builders, chapters in 20+ countries, and a team of DevRel engineers who run bootcamps, demo days, and grant support.</p>
           <div class="community-stats" data-reveal>
-            <div class="stat"><div class="stat__num" data-count="84000" data-suffix="+">84,000+</div><div class="stat__label">Club members</div></div>
-            <div class="stat"><div class="stat__num" data-count="300" data-suffix="+">300+</div><div class="stat__label">Events organized</div></div>
-            <div class="stat"><div class="stat__num" data-count="20" data-suffix="+">20+</div><div class="stat__label">Countries</div></div>
+            <div class="stat"><div class="stat__num"><span class="sr-only">84,000+</span><span aria-hidden="true" data-count="84000" data-suffix="+">84,000+</span></div><div class="stat__label">Club members</div></div>
+            <div class="stat"><div class="stat__num"><span class="sr-only">300+</span><span aria-hidden="true" data-count="300" data-suffix="+">300+</span></div><div class="stat__label">Events organized</div></div>
+            <div class="stat"><div class="stat__num"><span class="sr-only">20+</span><span aria-hidden="true" data-count="20" data-suffix="+">20+</span></div><div class="stat__label">Countries</div></div>
           </div>
           <ul class="programs" data-reveal>
             <li>
@@ -876,7 +909,7 @@
           </ul>
         </div>
       </div>
-      <div class="marquee marquee--cities" aria-label="Dabl Club cities">
+      <div class="marquee marquee--cities" role="group" aria-label="Dabl Club cities">
         <div class="marquee__track">
           <ul class="marquee__list">
             <li>San Francisco</li><li>New York City</li><li>Lisbon</li><li>Porto</li><li>Paris</li><li>Jaipur</li><li>Abuja</li><li>Lima</li><li>Taipei</li><li>Denver</li>
@@ -939,6 +972,7 @@
       <span>&copy; 2026 Colin Lowenberg</span>
       <span>San Francisco, California</span>
       <span>No trackers. No cookies.</span>
+      <button class="footer__motion" id="motion-toggle" type="button" hidden>Pause motion</button>
       <a href="https://github.com/opencolin/lowenberg.com" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
   </footer>

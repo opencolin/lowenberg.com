@@ -6,8 +6,11 @@
    reports console errors, failed requests, horizontal overflow, invalid JSON-LD,
    a clipped hero name, a wrapped nav brand, any wrapped row in the hero "Now"
    list, and a "Let's connect" block that is missing or has slipped down the
-   page. Exits 1 if anything is wrong. */
+   page. Every page is loaded under the Content-Security-Policy from
+   vercel.json, so anything the policy would block in production shows up
+   here as a console error. Exits 1 if anything is wrong. */
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -21,6 +24,32 @@ function loadPlaywright() {
   process.exit(2);
 }
 
+const repo = path.dirname(__dirname);
+
+// The policy served in production, minus the one directive that cannot work over plain http.
+function productionCsp() {
+  const config = JSON.parse(fs.readFileSync(path.join(repo, 'vercel.json'), 'utf8'));
+  for (const rule of config.headers || []) {
+    for (const h of rule.headers || []) {
+      if (h.key.toLowerCase() === 'content-security-policy') return h.value;
+    }
+  }
+  return null;
+}
+
+// Every inline script needs its sha256 in the policy, or browsers refuse to run it.
+function missingScriptHashes(csp) {
+  const missing = [];
+  for (const file of ['index.html', '404.html']) {
+    const html = fs.readFileSync(path.join(repo, file), 'utf8');
+    for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      const hash = "'sha256-" + crypto.createHash('sha256').update(m[1], 'utf8').digest('base64') + "'";
+      if (!csp.includes(hash)) missing.push(`${file}: inline script hash ${hash} is not in vercel.json`);
+    }
+  }
+  return missing;
+}
+
 (async () => {
   const { chromium } = loadPlaywright();
   fs.mkdirSync(out, { recursive: true });
@@ -29,8 +58,23 @@ function loadPlaywright() {
   const browser = await chromium.launch(launch);
   const issues = [];
 
+  const csp = productionCsp();
+  if (!csp) issues.push('vercel.json: no Content-Security-Policy header');
+  else issues.push(...missingScriptHashes(csp));
+  const localCsp = csp ? csp.replace(/;?\s*upgrade-insecure-requests/, '') : null;
+
+  async function underCsp(ctx) {
+    if (!localCsp) return;
+    await ctx.route('**/*', async (route) => {
+      if (route.request().resourceType() !== 'document') return route.continue();
+      const response = await route.fetch();
+      await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': localCsp } });
+    });
+  }
+
   async function run(name, viewport, colorScheme) {
     const ctx = await browser.newContext({ viewport, colorScheme, deviceScaleFactor: 1 });
+    await underCsp(ctx);
     const page = await ctx.newPage();
     page.on('pageerror', (e) => issues.push(`${name}: pageerror ${e.message}`));
     page.on('console', (m) => { if (m.type() === 'error') issues.push(`${name}: console ${m.text()}`); });
@@ -87,6 +131,19 @@ function loadPlaywright() {
   await run('laptop-light', { width: 1024, height: 768 }, 'light');
   await run('tablet-dark', { width: 820, height: 1180 }, 'dark');
   await run('phone-light', { width: 390, height: 844 }, 'light');
+
+  // The 404 page shares the stylesheet and the policy.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+    await underCsp(ctx);
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => issues.push(`404: pageerror ${e.message}`));
+    page.on('console', (m) => { if (m.type() === 'error') issues.push(`404: console ${m.text()}`); });
+    page.on('requestfailed', (r) => issues.push(`404: request failed ${r.url()}`));
+    await page.goto(new URL('404.html', base).href, { waitUntil: 'networkidle' });
+    await page.screenshot({ path: path.join(out, '404.png') });
+    await ctx.close();
+  }
   await browser.close();
 
   if (issues.length) {

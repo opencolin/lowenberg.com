@@ -5,6 +5,42 @@
    Numbers are set as a ledger. Dark-first; light is a true counterpart.
    ------------------------------------------------------------------ */
 
+/* Fonts: served from this site. Latin subset, variable weight.
+   Newsreader and Geist are licensed under the SIL Open Font License. */
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("../assets/fonts/newsreader-roman.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("../assets/fonts/newsreader-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../assets/fonts/geist.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../assets/fonts/geist-mono.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: dark;
 
@@ -14,7 +50,7 @@
   --bg-3: #1d1d1a;
   --fg: #ede8df;
   --fg-2: #a8a399;
-  --fg-3: #716d65;
+  --fg-3: #8a857c;
   --line: rgba(237, 232, 223, 0.12);
   --line-2: rgba(237, 232, 223, 0.24);
   --accent: #c9a66b;
@@ -51,7 +87,7 @@
     --bg-3: #dfdbd2;
     --fg: #161512;
     --fg-2: #5a574f;
-    --fg-3: #87837a;
+    --fg-3: #69655d;
     --line: rgba(22, 21, 18, 0.12);
     --line-2: rgba(22, 21, 18, 0.26);
     --accent: #7f6230;
@@ -69,7 +105,7 @@
   --bg-3: #dfdbd2;
   --fg: #161512;
   --fg-2: #5a574f;
-  --fg-3: #87837a;
+  --fg-3: #69655d;
   --line: rgba(22, 21, 18, 0.12);
   --line-2: rgba(22, 21, 18, 0.26);
   --accent: #7f6230;
@@ -86,6 +122,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
 }
 
 body {
@@ -107,7 +144,19 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 h1, h2, h3, h4 { text-wrap: balance; }
 p { margin: 0; }
-[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
+main:focus { outline: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -423,6 +472,9 @@ p { margin: 0; }
   padding: 0.18em 0.08em 0.14em 0;
   margin: -0.18em -0.08em -0.14em 0;
 }
+@supports (overflow: clip) {
+  .hero__line { overflow-x: visible; overflow-y: clip; }
+}
 .hero__line > span {
   display: inline-block;
   will-change: transform;
@@ -490,7 +542,7 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   left: 14px;
   bottom: 14px;
   padding: 0.35rem 0.6rem;
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  background: var(--bg);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
@@ -910,6 +962,9 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
 .chip:hover { color: var(--fg); border-color: var(--fg); }
+@media (forced-colors: active) {
+  .chip.is-active { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+}
 .chip.is-active {
   background: var(--fg);
   color: var(--bg);
@@ -1170,14 +1225,12 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
 
 /* ---------- Events table ---------- */
 
-.table-wrap { overflow-x: auto; }
 .ledger-table {
   width: 100%;
-  min-width: 560px;
   border-collapse: collapse;
   font-size: 0.95rem;
 }
-.ledger-table th {
+.ledger-table thead th {
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.68rem;
@@ -1188,14 +1241,17 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   padding: 0 1.25rem 0.7rem 0;
   border-bottom: 1px solid var(--line-2);
 }
-.ledger-table td {
+.ledger-table td,
+.ledger-table tbody th {
   padding: 0.95rem 1.25rem 0.95rem 0;
   border-bottom: 1px solid var(--line);
   vertical-align: baseline;
   color: var(--fg-2);
 }
-.ledger-table td.name {
+.ledger-table .name {
   font-family: var(--font-display);
+  font-weight: 400;
+  text-align: left;
   font-size: 1.15rem;
   color: var(--fg);
 }
@@ -1208,15 +1264,14 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   white-space: nowrap;
 }
 .ledger-table .when { white-space: nowrap; font-family: var(--font-mono); font-size: 0.8rem; }
-.ledger-table th:nth-child(1) { width: 40%; }
-.ledger-table th:nth-child(2) { width: 24%; }
+.ledger-table thead th:nth-child(1) { width: 40%; }
+.ledger-table thead th:nth-child(2) { width: 24%; }
 .table-title { margin: 2.75rem 0 0.75rem; }
 
 /* Phones: each row becomes two lines, so the figure stays on screen
    instead of sitting past a sideways scroll. */
 @media (max-width: 640px) {
-  .table-wrap { overflow-x: visible; }
-  .ledger-table { min-width: 0; display: block; }
+  .ledger-table { display: block; }
   .ledger-table thead {
     position: absolute;
     width: 1px;
@@ -1234,8 +1289,8 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
     padding: 0.9rem 0;
     border-bottom: 1px solid var(--line);
   }
-  .ledger-table td { padding: 0; border: 0; }
-  .ledger-table td.name { grid-column: 1; grid-row: 1; }
+  .ledger-table td, .ledger-table tbody th { padding: 0; border: 0; }
+  .ledger-table .name { grid-column: 1; grid-row: 1; }
   .ledger-table td.num { grid-column: 2; grid-row: 1; font-size: 0.86rem; }
   .ledger-table td:nth-child(2) { grid-column: 1; grid-row: 2; font-size: 0.86rem; }
   .ledger-table td.when { grid-column: 2; grid-row: 2; text-align: right; }
@@ -1434,6 +1489,22 @@ html.js .hero__fade--late { animation-delay: 0.75s; }
   color: var(--fg-3);
 }
 .footer a:hover { color: var(--fg); }
+.footer__motion {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 0.3em;
+}
+.footer__motion:hover { color: var(--fg); }
+
+:root[data-motion="paused"] .marquee__track,
+:root[data-motion="paused"] .clock::before { animation-play-state: paused; }
 
 /* ---------- Reveal ---------- */
 
@@ -1453,7 +1524,7 @@ html.js:not(.no-reveal) [data-reveal].in {
   html { scroll-behavior: auto; }
   html.js .hero__line > span { transform: none; animation: none; }
   html.js .hero__fade { opacity: 1; animation: none; }
-  html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  html.js:not(.no-reveal) [data-reveal] { opacity: 1; transform: none; transition: none; }
   .marquee__track { animation: none; width: auto; }
   .marquee__list { flex-wrap: wrap; row-gap: 0.4rem; padding-inline: var(--gutter); }
   .marquee__list[aria-hidden="true"] { display: none; }
